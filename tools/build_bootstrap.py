@@ -1,3 +1,7 @@
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Gera `criar-vitrine.sh`: um único script bash que recria o projeto inteiro
 (todos os arquivos) numa pasta e, se você quiser, já instala no Nautilus.
 
@@ -24,6 +28,7 @@ INCLUDE = [
     ".vscode",
     "README.md",
     "LICENSE",
+    "THIRD-PARTY-NOTICES.md",
     ".gitignore",
     "Makefile",
     "packaging",
@@ -42,6 +47,10 @@ HEADER = r'''#!/usr/bin/env bash
 #
 #  Depois:  code ~/nautilus-vitrine   (abre no VS Code; Ctrl+Shift+B instala)
 # ─────────────────────────────────────────────────────────────────────────────
+#
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
 set -euo pipefail
 
 TARGET="$HOME/nautilus-vitrine"

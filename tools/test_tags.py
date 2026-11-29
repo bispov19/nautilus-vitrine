@@ -1,3 +1,7 @@
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Testes das etiquetas (user.xdg.tags) em arquivos temporários.
 
     python3 tools/test_tags.py

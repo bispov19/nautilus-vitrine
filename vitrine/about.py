@@ -1,3 +1,7 @@
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Página "Sobre" do diálogo de personalização.
 
 Fica num módulo próprio porque não depende de nada do Meu computador (só da versão,

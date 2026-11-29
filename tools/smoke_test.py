@@ -1,3 +1,7 @@
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Teste rápido FORA do Nautilus: abre as colunas e o painel de preview numa janela
 própria e salva uma captura em PNG; monta a página "Sobre" nos temas claro e escuro
 (saida-sobre-claro.png / saida-sobre-escuro.png) e confere se a versão do .spec é a

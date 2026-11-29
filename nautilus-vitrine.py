@@ -1,3 +1,7 @@
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Vitrine para Nautilus: modo Colunas, pré-visualização lateral e visualização por pasta.
 
 Este arquivo é o que o nautilus-python carrega. O código de verdade fica no

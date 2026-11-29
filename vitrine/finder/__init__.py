@@ -1,3 +1,7 @@
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Estilo "Finder (macOS)": visual e ferramentas inspirados no Finder, por cima do
 Nautilus, e removível a qualquer momento.
 

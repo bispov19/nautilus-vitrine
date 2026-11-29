@@ -424,10 +424,17 @@ Para lançar uma versão nova: aumente `Version` e acrescente uma entrada no `%c
 
 Sugestões e *pull requests* são bem-vindos.
 
-## Créditos
+## Créditos / Credits
 
-A técnica de injeção na janela foi inspirada no projeto **[My Computer for Nautilus](https://github.com/yannmasoch/nautilus-my-computer)**, de Yann Masoch (licença MIT).
+**Autor / Author:** Vinícius de Souza Bispo — [github.com/bispov19](https://github.com/bispov19)  
+Projeto original / Original project: [github.com/bispov19/nautilus-vitrine](https://github.com/bispov19/nautilus-vitrine)
+
+> **Aviso:** qualquer cópia, *fork* ou versão modificada deste projeto deve manter o aviso de copyright (`Copyright (c) 2026 Vinícius de Souza Bispo`) e o texto da [licença MIT](LICENSE), citando o autor original.
+>
+> **Notice:** any copy, fork or modified version of this project must keep the copyright notice (`Copyright (c) 2026 Vinícius de Souza Bispo`) and the [MIT License](LICENSE) text, crediting the original author.
+
+A técnica de injeção na janela foi inspirada no projeto **[My Computer for Nautilus](https://github.com/yannmasoch/nautilus-my-computer)**, de Yann Masoch (licença MIT; veja [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)).
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](LICENSE) © 2026 Vinícius de Souza Bispo

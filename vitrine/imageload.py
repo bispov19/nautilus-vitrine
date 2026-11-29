@@ -1,3 +1,7 @@
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Carregamento rápido de imagens para o preview.
 
 No Fedora 45 o gdk-pixbuf usa o glycin, que abre um processo isolado (sandbox)

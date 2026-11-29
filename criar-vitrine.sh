@@ -9,6 +9,10 @@
 #
 #  Depois:  code ~/nautilus-vitrine   (abre no VS Code; Ctrl+Shift+B instala)
 # ─────────────────────────────────────────────────────────────────────────────
+#
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
 set -euo pipefail
 
 TARGET="$HOME/nautilus-vitrine"
@@ -30,6 +34,10 @@ cd "$TARGET"
 echo "Criando arquivos em $TARGET …"
 
 cat > 'nautilus-vitrine.py' <<'__VITRINE_ARQUIVO_0__'
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Vitrine para Nautilus: modo Colunas, pré-visualização lateral e visualização por pasta.
 
 Este arquivo é o que o nautilus-python carrega. O código de verdade fica no
@@ -45,6 +53,10 @@ from vitrine.main import VitrineExtension  # noqa: E402,F401
 __VITRINE_ARQUIVO_0__
 mkdir -p "vitrine"
 cat > 'vitrine/__init__.py' <<'__VITRINE_ARQUIVO_1__'
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Vitrine para Nautilus."""
 
 # Fonte única da versão no código. O `Version:` de packaging/nautilus-vitrine.spec
@@ -53,6 +65,10 @@ __version__ = "0.4.1"
 __VITRINE_ARQUIVO_1__
 mkdir -p "vitrine"
 cat > 'vitrine/about.py' <<'__VITRINE_ARQUIVO_2__'
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Página "Sobre" do diálogo de personalização.
 
 Fica num módulo próprio porque não depende de nada do Meu computador (só da versão,
@@ -167,6 +183,10 @@ def build_about_page() -> Adw.PreferencesPage:
 __VITRINE_ARQUIVO_2__
 mkdir -p "vitrine"
 cat > 'vitrine/columns.py' <<'__VITRINE_ARQUIVO_3__'
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Modo Colunas (estilo Finder) em formato híbrido.
 
 À esquerda ficam colunas leves com as pastas-pai do local atual. A pasta atual
@@ -635,6 +655,10 @@ class ColumnStrip(Gtk.Box):
 __VITRINE_ARQUIVO_3__
 mkdir -p "vitrine"
 cat > 'vitrine/computer.py' <<'__VITRINE_ARQUIVO_4__'
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Página "Meu computador": pastas, discos e dispositivos (com uso de espaço) e
 aviso quando um pen drive, HD externo, cartão ou celular é conectado."""
 
@@ -1497,6 +1521,10 @@ def _open_manager(ctl) -> None:
 __VITRINE_ARQUIVO_4__
 mkdir -p "vitrine"
 cat > 'vitrine/config.py' <<'__VITRINE_ARQUIVO_5__'
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Preferências (GSettings) e regras de visualização por pasta (JSON).
 
 Preferências: schema io.github.bispov19.NautilusVitrine, que vem dentro da extensão
@@ -1859,6 +1887,10 @@ class Config:
 __VITRINE_ARQUIVO_5__
 mkdir -p "vitrine"
 cat > 'vitrine/discovery.py' <<'__VITRINE_ARQUIVO_6__'
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Descoberta automática de pastas: olha uma amostra dos arquivos (tipo MIME pela
 extensão, sem ler o conteúdo) e diz se a pasta é de mídia, de documentos ou mista.
 
@@ -1969,6 +2001,10 @@ def forget_manual(uri: str) -> None:
 __VITRINE_ARQUIVO_6__
 mkdir -p "vitrine"
 cat > 'vitrine/gallery.py' <<'__VITRINE_ARQUIVO_7__'
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Visualização em Galeria (Ctrl+4): imagem grande do item selecionado, faixa de
 miniaturas rolável embaixo (com cabeçalhos de grupo: Hoje, Ontem, Últimos 7 dias…) e
 painel com os metadados à direita.
@@ -2475,6 +2511,10 @@ def _fmt(ts: float | None) -> str:
 __VITRINE_ARQUIVO_7__
 mkdir -p "vitrine"
 cat > 'vitrine/history.py' <<'__VITRINE_ARQUIVO_8__'
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Histórico de Voltar/Avançar que inclui o Meu computador.
 
 O Meu computador é uma página que a Vitrine põe *por cima* da lista do Nautilus, então
@@ -2645,6 +2685,10 @@ class History:
 __VITRINE_ARQUIVO_8__
 mkdir -p "vitrine"
 cat > 'vitrine/imageload.py' <<'__VITRINE_ARQUIVO_9__'
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Carregamento rápido de imagens para o preview.
 
 No Fedora 45 o gdk-pixbuf usa o glycin, que abre um processo isolado (sandbox)
@@ -2830,6 +2874,10 @@ THUMB_ATTRS = ",".join(
 __VITRINE_ARQUIVO_9__
 mkdir -p "vitrine"
 cat > 'vitrine/layout.py' <<'__VITRINE_ARQUIVO_10__'
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Orçamento de largura do modo Colunas: o NOME tem prioridade.
 
 No modo Colunas a largura da janela é dividida em três partes:
@@ -2921,6 +2969,10 @@ def plan(*, width: int, columns: int, column_width: int, max_visible: int,
 __VITRINE_ARQUIVO_10__
 mkdir -p "vitrine"
 cat > 'vitrine/main.py' <<'__VITRINE_ARQUIVO_11__'
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Ponto central: descobre as janelas do Nautilus e oferece o menu "Visualização desta pasta"."""
 
 from __future__ import annotations
@@ -3351,6 +3403,10 @@ def _open_tag_manager(ctl) -> None:
 __VITRINE_ARQUIVO_11__
 mkdir -p "vitrine"
 cat > 'vitrine/native.py' <<'__VITRINE_ARQUIVO_12__'
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Ponte com as partes internas do Nautilus (aba/slot, modo de visualização, seleção).
 
 Regra de ouro: nunca guardar referência forte a widgets ou modelos do Nautilus.
@@ -3608,6 +3664,10 @@ class ModelWatch:
 __VITRINE_ARQUIVO_12__
 mkdir -p "vitrine"
 cat > 'vitrine/preview.py' <<'__VITRINE_ARQUIVO_13__'
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Painel de pré-visualização à direita: imagem, texto, miniatura de vídeo/PDF e informações."""
 
 from __future__ import annotations
@@ -4135,6 +4195,10 @@ class PreviewPane(Gtk.Box):
 __VITRINE_ARQUIVO_13__
 mkdir -p "vitrine"
 cat > 'vitrine/selftest.py' <<'__VITRINE_ARQUIVO_14__'
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Autoteste dentro do Nautilus real. Só roda com VITRINE_SELFTEST=1.
 
 Navega por pastas, troca modos, seleciona arquivos e grava PASSOU/FALHOU no log.
@@ -4965,6 +5029,10 @@ def run(ctl) -> bool:
 __VITRINE_ARQUIVO_14__
 mkdir -p "vitrine"
 cat > 'vitrine/tags.py' <<'__VITRINE_ARQUIVO_15__'
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Etiquetas coloridas, guardadas no atributo estendido padrão `user.xdg.tags`.
 
 O atributo guarda os *nomes* das etiquetas separados por vírgula (o mesmo formato do
@@ -5275,6 +5343,10 @@ def _clean(name: str) -> str:
 __VITRINE_ARQUIVO_15__
 mkdir -p "vitrine"
 cat > 'vitrine/tagui.py' <<'__VITRINE_ARQUIVO_16__'
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Telas das etiquetas: botão da barra de ferramentas, seção da barra lateral, página
 com os arquivos de uma etiqueta e a tela "Todas as etiquetas…".
 
@@ -5701,6 +5773,10 @@ class TagManager(Adw.Dialog):
 __VITRINE_ARQUIVO_16__
 mkdir -p "vitrine"
 cat > 'vitrine/util.py' <<'__VITRINE_ARQUIVO_17__'
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Utilitários: log, varredura da árvore de widgets e operações de arquivo nativas."""
 
 from __future__ import annotations
@@ -5957,6 +6033,10 @@ def snapshot_png(widget: Gtk.Widget, path: str) -> bool:
 __VITRINE_ARQUIVO_17__
 mkdir -p "vitrine"
 cat > 'vitrine/window.py' <<'__VITRINE_ARQUIVO_18__'
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Controlador por janela: injeta Colunas + Pré-visualização e aplica as regras por pasta."""
 
 from __future__ import annotations
@@ -7234,6 +7314,12 @@ class WindowController:
 __VITRINE_ARQUIVO_18__
 mkdir -p "vitrine/assets"
 cat > 'vitrine/assets/about.css' <<'__VITRINE_ARQUIVO_19__'
+/*
+ * Vitrine para Nautilus
+ * Copyright (c) 2026 Vinícius de Souza Bispo
+ * Licensed under the MIT License - see LICENSE file
+ */
+
 /* Card principal da página "Sobre" (vitrine/about.py).
    --card-bg-color do libadwaita já é um pouco mais claro que a janela nos dois temas;
    a borda usa o azul da logo. */
@@ -7246,6 +7332,12 @@ cat > 'vitrine/assets/about.css' <<'__VITRINE_ARQUIVO_19__'
 __VITRINE_ARQUIVO_19__
 mkdir -p "vitrine/assets"
 cat > 'vitrine/assets/finder.css' <<'__VITRINE_ARQUIVO_20__'
+/*
+ * Vitrine para Nautilus
+ * Copyright (c) 2026 Vinícius de Souza Bispo
+ * Licensed under the MIT License - see LICENSE file
+ */
+
 /* Estilo "Finder (macOS)" da Vitrine.
  *
  * Toda regra começa com window.vitrine-finder: sem essa classe na janela, nada daqui
@@ -7524,6 +7616,10 @@ cat > 'vitrine/assets/vitrine-tag-yellow.svg' <<'__VITRINE_ARQUIVO_31__'
 __VITRINE_ARQUIVO_31__
 mkdir -p "vitrine/finder"
 cat > 'vitrine/finder/__init__.py' <<'__VITRINE_ARQUIVO_32__'
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Estilo "Finder (macOS)": visual e ferramentas inspirados no Finder, por cima do
 Nautilus, e removível a qualquer momento.
 
@@ -7874,6 +7970,10 @@ def describe(win) -> str:
 __VITRINE_ARQUIVO_32__
 mkdir -p "vitrine/finder"
 cat > 'vitrine/finder/bottombar.py' <<'__VITRINE_ARQUIVO_33__'
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Barras de baixo do estilo Finder (opcionais, desligadas de fábrica como no macOS):
 
   * barra de caminho: a hierarquia da pasta atual, clicável
@@ -8018,6 +8118,10 @@ class FinderBottomBar(Gtk.Box):
 __VITRINE_ARQUIVO_33__
 mkdir -p "vitrine/finder"
 cat > 'vitrine/finder/toolbar.py' <<'__VITRINE_ARQUIVO_34__'
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Barra de ferramentas do estilo Finder, montada dentro do AdwHeaderBar do Nautilus:
 
     [← | →]  Título da pasta          [▦ ☰ ▥] [⇅ ⌄] [⇪] [⋯] [🔍 Pesquisar]
@@ -8338,6 +8442,11 @@ mkdir -p "vitrine/schemas"
 cat > 'vitrine/schemas/io.github.bispov19.NautilusVitrine.gschema.xml' <<'__VITRINE_ARQUIVO_35__'
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
+  Vitrine para Nautilus
+  Copyright (c) 2026 Vinícius de Souza Bispo
+  Licensed under the MIT License - see LICENSE file
+-->
+<!--
   Preferências da Vitrine para Nautilus.
 
   O schema fica dentro da própria extensão e é carregado com
@@ -8492,6 +8601,10 @@ cat > 'vitrine/schemas/io.github.bispov19.NautilusVitrine.gschema.xml' <<'__VITR
 __VITRINE_ARQUIVO_35__
 mkdir -p "tools"
 cat > 'tools/smoke_test.py' <<'__VITRINE_ARQUIVO_36__'
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Teste rápido FORA do Nautilus: abre as colunas e o painel de preview numa janela
 própria e salva uma captura em PNG; monta a página "Sobre" nos temas claro e escuro
 (saida-sobre-claro.png / saida-sobre-escuro.png) e confere se a versão do .spec é a
@@ -8630,6 +8743,10 @@ if failures:
 __VITRINE_ARQUIVO_36__
 mkdir -p "tools"
 cat > 'tools/test_history.py' <<'__VITRINE_ARQUIVO_37__'
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Testes do histórico de Voltar/Avançar com o Meu computador (sem GTK, sem Nautilus).
 
     python3 tools/test_history.py
@@ -8835,6 +8952,10 @@ if __name__ == "__main__":
 __VITRINE_ARQUIVO_37__
 mkdir -p "tools"
 cat > 'tools/test_config.py' <<'__VITRINE_ARQUIVO_38__'
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Testes das preferências em GSettings (sem tocar nas suas preferências reais).
 
     python3 tools/test_config.py
@@ -8931,6 +9052,10 @@ if __name__ == "__main__":
 __VITRINE_ARQUIVO_38__
 mkdir -p "tools"
 cat > 'tools/test_tags.py' <<'__VITRINE_ARQUIVO_39__'
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Testes das etiquetas (user.xdg.tags) em arquivos temporários.
 
     python3 tools/test_tags.py
@@ -9037,6 +9162,10 @@ if __name__ == "__main__":
 __VITRINE_ARQUIVO_39__
 mkdir -p "tools"
 cat > 'tools/test_gallery.py' <<'__VITRINE_ARQUIVO_40__'
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Testes dos grupos da Galeria (sem Nautilus).
 
     python3 tools/test_gallery.py
@@ -9084,6 +9213,10 @@ sys.exit(0 if all(results) else 1)
 __VITRINE_ARQUIVO_40__
 mkdir -p "tools"
 cat > 'tools/test_layout.py' <<'__VITRINE_ARQUIVO_41__'
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Testes do orçamento de largura do modo Colunas (sem GTK).
 
     python3 tools/test_layout.py
@@ -9157,6 +9290,10 @@ sys.exit(0 if all(results) else 1)
 __VITRINE_ARQUIVO_41__
 mkdir -p "tools"
 cat > 'tools/build_bootstrap.py' <<'__VITRINE_ARQUIVO_42__'
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Gera `criar-vitrine.sh`: um único script bash que recria o projeto inteiro
 (todos os arquivos) numa pasta e, se você quiser, já instala no Nautilus.
 
@@ -9183,6 +9320,7 @@ INCLUDE = [
     ".vscode",
     "README.md",
     "LICENSE",
+    "THIRD-PARTY-NOTICES.md",
     ".gitignore",
     "Makefile",
     "packaging",
@@ -9201,6 +9339,10 @@ HEADER = r'''#!/usr/bin/env bash
 #
 #  Depois:  code ~/nautilus-vitrine   (abre no VS Code; Ctrl+Shift+B instala)
 # ─────────────────────────────────────────────────────────────────────────────
+#
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
 set -euo pipefail
 
 TARGET="$HOME/nautilus-vitrine"
@@ -9284,6 +9426,10 @@ cat > 'install.sh' <<'__VITRINE_ARQUIVO_43__'
 #   ./install.sh          copia os arquivos
 #   ./install.sh --dev    cria links simbólicos (edite no VS Code e só reinicie o Nautilus)
 #   ./install.sh --no-restart
+#
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -9346,6 +9492,10 @@ echo "Pronto. Log: ${XDG_CACHE_HOME:-$HOME/.cache}/nautilus-vitrine/vitrine.log"
 __VITRINE_ARQUIVO_43__
 cat > 'uninstall.sh' <<'__VITRINE_ARQUIVO_44__'
 #!/usr/bin/env bash
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+#
 # Remove a Vitrine. Suas regras por pasta ficam em ~/.config/nautilus-vitrine
 # (use --purge para apagá-las também).
 set -euo pipefail
@@ -9873,18 +10023,25 @@ Para lançar uma versão nova: aumente `Version` e acrescente uma entrada no `%c
 
 Sugestões e *pull requests* são bem-vindos.
 
-## Créditos
+## Créditos / Credits
 
-A técnica de injeção na janela foi inspirada no projeto **[My Computer for Nautilus](https://github.com/yannmasoch/nautilus-my-computer)**, de Yann Masoch (licença MIT).
+**Autor / Author:** Vinícius de Souza Bispo — [github.com/bispov19](https://github.com/bispov19)  
+Projeto original / Original project: [github.com/bispov19/nautilus-vitrine](https://github.com/bispov19/nautilus-vitrine)
+
+> **Aviso:** qualquer cópia, *fork* ou versão modificada deste projeto deve manter o aviso de copyright (`Copyright (c) 2026 Vinícius de Souza Bispo`) e o texto da [licença MIT](LICENSE), citando o autor original.
+>
+> **Notice:** any copy, fork or modified version of this project must keep the copyright notice (`Copyright (c) 2026 Vinícius de Souza Bispo`) and the [MIT License](LICENSE) text, crediting the original author.
+
+A técnica de injeção na janela foi inspirada no projeto **[My Computer for Nautilus](https://github.com/yannmasoch/nautilus-my-computer)**, de Yann Masoch (licença MIT; veja [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)).
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](LICENSE) © 2026 Vinícius de Souza Bispo
 __VITRINE_ARQUIVO_48__
 cat > 'LICENSE' <<'__VITRINE_ARQUIVO_49__'
 MIT License
 
-Copyright (c) 2026 Vitrine para Nautilus contributors
+Copyright (c) 2026 Vinícius de Souza Bispo
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -9903,20 +10060,50 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-Inspired by "My Computer for Nautilus" (https://github.com/yannmasoch/nautilus-my-computer),
-Copyright (c) 2026 Yann Masoch, MIT License.
 __VITRINE_ARQUIVO_49__
-cat > '.gitignore' <<'__VITRINE_ARQUIVO_50__'
+cat > 'THIRD-PARTY-NOTICES.md' <<'__VITRINE_ARQUIVO_50__'
+# Avisos de terceiros / Third-party notices
+
+A técnica de injeção na janela foi inspirada no projeto
+[My Computer for Nautilus](https://github.com/yannmasoch/nautilus-my-computer), de Yann Masoch.
+
+```
+MIT License
+
+Copyright (c) 2026 Yann Masoch
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+__VITRINE_ARQUIVO_50__
+cat > '.gitignore' <<'__VITRINE_ARQUIVO_51__'
 __pycache__/
 *.pyc
 *.tmp
 dist/
 dist-build.log
 gschemas.compiled
-__VITRINE_ARQUIVO_50__
-cat > 'Makefile' <<'__VITRINE_ARQUIVO_51__'
+__VITRINE_ARQUIVO_51__
+cat > 'Makefile' <<'__VITRINE_ARQUIVO_52__'
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 # Empacotamento local.  Requer: sudo dnf install make rpm-build python3-devel
 #
 #   make rpm        gera o RPM em dist/
@@ -9950,9 +10137,13 @@ install-rpm:
 
 clean:
 	rm -rf $(DIST)
-__VITRINE_ARQUIVO_51__
+__VITRINE_ARQUIVO_52__
 mkdir -p "packaging"
-cat > 'packaging/nautilus-vitrine.spec' <<'__VITRINE_ARQUIVO_52__'
+cat > 'packaging/nautilus-vitrine.spec' <<'__VITRINE_ARQUIVO_53__'
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 %global extdir %{_datadir}/nautilus-python/extensions
 
 Name:           nautilus-vitrine
@@ -10005,7 +10196,7 @@ glib-compile-schemas --strict %{buildroot}%{extdir}/vitrine/schemas
 %py_byte_compile %{python3} %{buildroot}%{extdir}/vitrine
 
 %files
-%license LICENSE
+%license LICENSE THIRD-PARTY-NOTICES.md
 %doc README.md
 %{extdir}/nautilus-vitrine.py
 %{extdir}/vitrine/
@@ -10037,9 +10228,13 @@ glib-compile-schemas --strict %{buildroot}%{extdir}/vitrine/schemas
 
 * Wed Nov 11 2026 Vinicius Bispo - 0.1.0-1
 - Primeira versão: modo Colunas, painel de pré-visualização e visualização por pasta
-__VITRINE_ARQUIVO_52__
+__VITRINE_ARQUIVO_53__
 mkdir -p ".copr"
-cat > '.copr/Makefile' <<'__VITRINE_ARQUIVO_53__'
+cat > '.copr/Makefile' <<'__VITRINE_ARQUIVO_54__'
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 # Usado pelo COPR (método "make srpm"): gera o SRPM direto do repositório git.
 # O COPR chama:  make -f .copr/Makefile srpm outdir=<pasta> spec=<arquivo .spec>
 SPEC := packaging/nautilus-vitrine.spec
@@ -10054,7 +10249,7 @@ srpm:
 	rpmbuild -bs $(SPEC) \
 		--define "_sourcedir $(outdir)" \
 		--define "_srcrpmdir $(outdir)"
-__VITRINE_ARQUIVO_53__
+__VITRINE_ARQUIVO_54__
 
 chmod +x install.sh uninstall.sh
 echo "Projeto criado em $TARGET"
