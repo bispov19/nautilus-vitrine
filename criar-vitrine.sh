@@ -64,7 +64,7 @@ cat > 'vitrine/__init__.py' <<'__VITRINE_ARQUIVO_1__'
 
 # Fonte única da versão no código. O `Version:` de packaging/nautilus-vitrine.spec
 # precisa ser igual (tools/smoke_test.py confere).
-__version__ = "0.4.2"
+__version__ = "0.4.3"
 __VITRINE_ARQUIVO_1__
 mkdir -p "vitrine"
 cat > 'vitrine/about.py' <<'__VITRINE_ARQUIVO_2__'
@@ -1459,6 +1459,7 @@ class ComputerPage(Gtk.ScrolledWindow):
         if page_name == "about":
             dialog.set_visible_page(about_page)
         dialog.present(self.ctl.win)
+        _tabs_at_bottom(dialog)  # as peças internas só existem depois do present()
         self._settings_dialog = dialog
 
     def _launch(self, program: str) -> None:
@@ -1524,6 +1525,30 @@ class ComputerPage(Gtk.ScrolledWindow):
 def _open_manager(ctl) -> None:
     from .tagui import open_manager
     open_manager(ctl)
+
+
+def _tabs_at_bottom(dialog: Adw.PreferencesDialog) -> None:
+    """Abas (Meu computador / Sobre) embaixo. O AdwPreferencesDialog já tem a barra de
+    baixo, mas só a mostra quando estreito: mostramos sempre e deixamos o título em cima.
+    Se a estrutura interna mudar, as abas ficam onde o libadwaita as põe."""
+    bar = util.find_first(dialog, lambda w: isinstance(w, Adw.ViewSwitcherBar))
+    top = util.find_first(dialog, lambda w: isinstance(w, Adw.ViewSwitcher) and util.ancestor(
+        w, lambda a: isinstance(a, Adw.ViewSwitcherBar)) is None)
+    stack = top.get_parent() if top is not None else None
+    title = top.get_next_sibling() if top is not None else None
+    if bar is None or not isinstance(stack, Gtk.Stack) or title is None:
+        log("configurações: estrutura do diálogo inesperada; abas em cima")
+        return
+
+    def keep(*_a):
+        if stack.get_visible_child() is not title:
+            stack.set_visible_child(title)
+        if not bar.get_reveal():
+            bar.set_reveal(True)
+
+    keep()
+    stack.connect("notify::visible-child", keep)
+    bar.connect("notify::reveal", keep)
 __VITRINE_ARQUIVO_4__
 mkdir -p "vitrine"
 cat > 'vitrine/config.py' <<'__VITRINE_ARQUIVO_5__'
@@ -4563,6 +4588,19 @@ def run(ctl) -> bool:
             ok = False
             log(f"open_settings(about): {err!r}")
         check("menu ☰ → Sobre abre o diálogo já na página Sobre", ok)
+        ctl.open_settings("customize")
+
+    @step
+    def c8b():
+        dlg = ctl.computer._settings_dialog
+        bars = [w for w in util.walk(dlg) if gtype_name(w) == "AdwViewSwitcherBar"]
+        tops = [w for w in util.walk(dlg) if gtype_name(w) == "AdwViewSwitcher" and w.get_mapped()
+                and util.ancestor(w, lambda a: gtype_name(a) == "AdwViewSwitcherBar") is None]
+        check("configurações: abas embaixo, não em cima",
+              len(bars) == 1 and bars[0].get_reveal() and not tops,
+              f"barra={[b.get_reveal() for b in bars]} em cima={len(tops)}")
+        page = ctl.computer
+        dlg.close()
         cfg.settings["start_on_computer"] = True
         project_dir = Gio.File.new_for_uri(project).get_uri()
         check("opção abrir no Meu computador (só ao abrir na pasta pessoal)",
@@ -10564,7 +10602,7 @@ cat > 'packaging/nautilus-vitrine.spec' <<'__VITRINE_ARQUIVO_55__'
 %global extdir %{_datadir}/nautilus-python/extensions
 
 Name:           nautilus-vitrine
-Version:        0.4.2
+Version:        0.4.3
 Release:        1%{?dist}
 Summary:        Finder-style look, column and gallery views, tags and preview pane for GNOME Files
 
@@ -10619,6 +10657,9 @@ glib-compile-schemas --strict %{buildroot}%{extdir}/vitrine/schemas
 %{extdir}/vitrine/
 
 %changelog
+* Sun Nov 29 2026 Vinicius Bispo - 0.4.3-1
+- Configurações: abas Meu computador e Sobre na parte de baixo
+
 * Sun Nov 29 2026 Vinicius Bispo - 0.4.2-1
 - Painel de pré-visualização: a largura gravada é a real, só muda ao arrastar a
   alça e volta à escolhida quando a janela tem espaço

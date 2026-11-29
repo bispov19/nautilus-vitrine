@@ -351,6 +351,19 @@ def run(ctl) -> bool:
             ok = False
             log(f"open_settings(about): {err!r}")
         check("menu ☰ → Sobre abre o diálogo já na página Sobre", ok)
+        ctl.open_settings("customize")
+
+    @step
+    def c8b():
+        dlg = ctl.computer._settings_dialog
+        bars = [w for w in util.walk(dlg) if gtype_name(w) == "AdwViewSwitcherBar"]
+        tops = [w for w in util.walk(dlg) if gtype_name(w) == "AdwViewSwitcher" and w.get_mapped()
+                and util.ancestor(w, lambda a: gtype_name(a) == "AdwViewSwitcherBar") is None]
+        check("configurações: abas embaixo, não em cima",
+              len(bars) == 1 and bars[0].get_reveal() and not tops,
+              f"barra={[b.get_reveal() for b in bars]} em cima={len(tops)}")
+        page = ctl.computer
+        dlg.close()
         cfg.settings["start_on_computer"] = True
         project_dir = Gio.File.new_for_uri(project).get_uri()
         check("opção abrir no Meu computador (só ao abrir na pasta pessoal)",

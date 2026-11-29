@@ -6,7 +6,7 @@
 %global extdir %{_datadir}/nautilus-python/extensions
 
 Name:           nautilus-vitrine
-Version:        0.4.2
+Version:        0.4.3
 Release:        1%{?dist}
 Summary:        Finder-style look, column and gallery views, tags and preview pane for GNOME Files
 
@@ -61,6 +61,9 @@ glib-compile-schemas --strict %{buildroot}%{extdir}/vitrine/schemas
 %{extdir}/vitrine/
 
 %changelog
+* Sun Nov 29 2026 Vinicius Bispo - 0.4.3-1
+- Configurações: abas Meu computador e Sobre na parte de baixo
+
 * Sun Nov 29 2026 Vinicius Bispo - 0.4.2-1
 - Painel de pré-visualização: a largura gravada é a real, só muda ao arrastar a
   alça e volta à escolhida quando a janela tem espaço
