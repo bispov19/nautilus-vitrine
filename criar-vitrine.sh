@@ -64,7 +64,7 @@ cat > 'vitrine/__init__.py' <<'__VITRINE_ARQUIVO_1__'
 
 # Fonte única da versão no código. O `Version:` de packaging/nautilus-vitrine.spec
 # precisa ser igual (tools/smoke_test.py confere).
-__version__ = "0.4.1"
+__version__ = "0.4.2"
 __VITRINE_ARQUIVO_1__
 mkdir -p "vitrine"
 cat > 'vitrine/about.py' <<'__VITRINE_ARQUIVO_2__'
@@ -1360,8 +1360,8 @@ class ComputerPage(Gtk.ScrolledWindow):
         first = None
         for value, title, subtitle in (
                 ("finder", "Finder (macOS)",
-                 "Botões da janela à esquerda, barra de ferramentas em cápsulas, "
-                 "barra lateral no estilo do Finder"),
+                 "Barra de ferramentas em cápsulas, barra lateral com etiquetas "
+                 "e visual no estilo do Finder"),
                 ("nautilus", "Nautilus padrão",
                  "O visual original do Nautilus. Colunas, pré-visualização e Meu computador "
                  "continuam conforme as opções abaixo")):
@@ -6064,7 +6064,10 @@ from __future__ import annotations
 import gettext
 import os
 
-from gi.repository import Adw, Gdk, Gio, GLib, Gtk
+import gi
+
+gi.require_version("Graphene", "1.0")
+from gi.repository import Adw, Gdk, Gio, GLib, Graphene, Gtk  # noqa: E402
 
 from . import discovery, layout, native, util
 from .columns import ColumnStrip
@@ -6106,6 +6109,7 @@ class WindowController:
         self._syncing_buttons = False
         self._setting_pos = False
         self._pos_initialized = False
+        self._dragging_handle = False
         self._reveal_target: tuple[str, str] | None = None
         self._reveal_source = 0
         self._media_cache: dict[str, bool] = {}
@@ -6129,7 +6133,6 @@ class WindowController:
         self._layout_source = 0
         self._preview_auto_hidden = False
         self._preview_forced = False
-        self._preview_width_touched = False
         self._secondary_width = layout.SECONDARY_DEFAULT
         self._tag_visible: str | None = None
         self.tag_sidebar = None  # seção Etiquetas (só no estilo Finder)
@@ -6196,6 +6199,12 @@ class WindowController:
         self.paned.set_shrink_end_child(False)
         self.paned.connect("notify::max-position", self._on_paned_max)
         self.paned.connect("notify::position", self._on_paned_pos)
+        # A largura só vira preferência quando o usuário arrasta a alça: o GTK também muda
+        # a posição sozinho (janela estreita espreme o painel).
+        pointer = Gtk.EventControllerLegacy()
+        pointer.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
+        pointer.connect("event", self._on_paned_pointer)
+        self.win.add_controller(pointer)  # na janela: a alça do Paned consome o clique
         # Recalcula o orçamento do modo Colunas quando a largura muda. Um tick callback
         # (só compara um número por quadro) pega todos os casos; o notify::max-position
         # do Paned não é emitido quando o painel está escondido.
@@ -7170,20 +7179,36 @@ class WindowController:
     def _on_paned_max(self, *_a) -> None:
         if self._pos_initialized or self.paned is None or not self.preview.get_visible():
             return
-        maxpos = self.paned.get_property("max-position")
-        if maxpos <= 0:
-            return
-        width = int(self.cfg.get("preview_width"))
-        self._setting_pos = True
-        self.paned.set_position(max(200, maxpos - width))
-        self._setting_pos = False
-        self._pos_initialized = True
+        if self.paned.get_width() > 0:
+            self._set_preview_width(int(self.cfg.get("preview_width")))
+
+    def _on_paned_pointer(self, ctrl, _event) -> bool:
+        event = ctrl.get_current_event()  # o argumento do sinal chega vazio no PyGObject
+        if event is None:
+            return False
+        kind = event.get_event_type()
+        if kind == Gdk.EventType.BUTTON_PRESS:
+            self._dragging_handle = bool(self._pointer_on_handle(event))
+        elif kind == Gdk.EventType.BUTTON_RELEASE:
+            self._dragging_handle = False
+        return False
+
+    @guarded
+    def _pointer_on_handle(self, event) -> bool:
+        ok, x, y = event.get_position()
+        if not ok or not self.preview.get_mapped():
+            return False
+        dx, dy = self.win.get_surface_transform()
+        point = self.win.compute_point(self.paned, Graphene.Point().init(x - dx, y - dy))
+        return bool(point[0]) and abs(point[1].x - self.paned.get_position()) <= 10
 
     @guarded
     def _on_paned_pos(self, *_a) -> None:
-        if self._setting_pos or not self._pos_initialized or not self.preview.get_visible():
+        if (self._setting_pos or not self._dragging_handle or not self._pos_initialized
+                or not self.preview.get_visible()):
             return
-        width = self.paned.get_property("max-position") - self.paned.get_position()
+        # Não dá para usar max-position: ele já desconta a largura mínima do painel.
+        width = self.paned.get_width() - 1 - self.paned.get_position()
         if 180 <= width <= 1200 and width != self.cfg.get("preview_width"):
             self.cfg.set("preview_width", int(width))
 
@@ -7264,9 +7289,10 @@ class WindowController:
             self._preview_auto_hidden = False
             if self.cfg.get("preview_visible") and not self.gallery_on:
                 self.preview.set_visible(True)
-        if self._preview_width_touched and self.preview is not None and self.preview.get_visible():
+        if (self.preview is not None and self.preview.get_visible() and self._pos_initialized
+                and not self._dragging_handle and self.paned is not None):
+            # Janela estreita espreme o painel: com espaço, volta à largura escolhida.
             self._set_preview_width(int(self.cfg.get("preview_width")))
-            self._preview_width_touched = False
         self._preview_forced = False
 
     def _set_preview_width(self, w: int) -> None:
@@ -7281,7 +7307,6 @@ class WindowController:
             self.paned.set_position(target)
             self._setting_pos = False
         self._pos_initialized = True
-        self._preview_width_touched = w != int(self.cfg.get("preview_width"))
 
     def _native_columnview(self):
         slot = self.active_slot()
@@ -8769,7 +8794,288 @@ if failures:
     sys.exit(1)
 __VITRINE_ARQUIVO_36__
 mkdir -p "tools"
-cat > 'tools/test_history.py' <<'__VITRINE_ARQUIVO_37__'
+cat > 'tools/screenshots.py' <<'__VITRINE_ARQUIVO_37__'
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
+
+"""Refaz a ficha de publicação: capturas (store/screenshots) e ícones (store/icon-*.png).
+
+    python3 tools/screenshots.py
+
+O Nautilus roda num compositor sem tela (mutter --headless) e numa sessão D-Bus própria,
+com pasta pessoal, preferências e cache temporários e arquivos de exemplo: nada seu
+aparece nas capturas, e o seu Nautilus aberto não é tocado.
+"""
+
+import colorsys
+import math
+import os
+import random
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+
+import cairo
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+OUT = os.path.join(ROOT, "store", "screenshots")
+SCENES = ("01-finder-icons-tags", "02-columns-preview", "03-gallery", "04-preferences")
+DAY = 86400
+
+
+def landscape(path: str, w: int, h: int, seed: int, hue: float) -> None:
+    """Paisagem abstrata (céu em degradê, sol e montanhas), desenhada aqui mesmo."""
+    rnd = random.Random(seed)
+    surf = cairo.ImageSurface(cairo.FORMAT_RGB24, w, h)
+    c = cairo.Context(surf)
+    sky = cairo.LinearGradient(0, 0, 0, h)
+    sky.add_color_stop_rgb(0, *colorsys.hsv_to_rgb(hue, 0.65, 0.55))
+    sky.add_color_stop_rgb(1, *colorsys.hsv_to_rgb((hue + 0.12) % 1, 0.45, 1.0))
+    c.set_source(sky)
+    c.paint()
+    c.set_source_rgba(1, 0.95, 0.8, 0.9)
+    c.arc(w * rnd.uniform(0.25, 0.75), h * rnd.uniform(0.25, 0.45), min(w, h) * 0.09, 0, 2 * math.pi)
+    c.fill()
+    for i in range(4):
+        base, p1, p2 = h * (0.5 + 0.12 * i), rnd.uniform(0, 6), rnd.uniform(0, 6)
+        c.set_source_rgb(*colorsys.hsv_to_rgb((hue + 0.03 * i) % 1, 0.6, 0.6 - 0.12 * i))
+        c.move_to(0, h)
+        for x in range(0, w + 8, 8):
+            t = x / w
+            c.line_to(x, base + h * 0.06 * math.sin(5 * t + p1) + h * 0.03 * math.sin(13 * t + p2))
+        c.line_to(w, h)
+        c.close_path()
+        c.fill()
+    surf.write_to_png(path)
+
+
+def seed_home(home: str) -> None:
+    def add(path, days, make):
+        full = os.path.join(home, path)
+        os.makedirs(os.path.dirname(full), exist_ok=True)
+        make(full)
+        when = time.time() - days * DAY
+        os.utime(full, (when, when))
+
+    def text(content):
+        return lambda p: open(p, "w", encoding="utf-8").write(content)
+
+    sizes = ((1600, 1066), (1066, 1600), (1920, 1080), (1400, 1400))
+    for i, (name, days, hue) in enumerate((
+            ("Amanhecer na serra.png", 0, 0.0), ("Praia do norte.png", 0, 0.5),
+            ("Vale verde.png", 0, 0.28), ("Fim de tarde.png", 1, 0.88), ("Dunas.png", 1, 0.03),
+            ("Lago azul.png", 4, 0.57), ("Trilha da montanha.png", 5, 0.4),
+            ("Noite clara.png", 18, 0.64), ("Campos de lavanda.png", 20, 0.74),
+            ("Horizonte.png", 25, 0.46))):
+        w, h = sizes[i % 4]
+        add(f"Imagens/Viagem/{name}", days, lambda p, w=w, h=h, i=i, u=hue: landscape(p, w, h, i + 3, u))
+    base = "Documentos/02_Estudos/01_Cursos_LIVRES/Programação para iniciantes"
+    for name, days in (("Aula 01 - Introdução.txt", 6), ("Aula 02 - Variáveis e tipos.txt", 5),
+                       ("Aula 03 - Funções.txt", 3), ("Cronograma de estudos do semestre.txt", 1)):
+        add(f"{base}/{name}", days, text(
+            f"{name[:-4]}\n\nObjetivos\n  - Entender os conceitos principais\n"
+            "  - Praticar com exercícios curtos\n  - Revisar ao final da semana\n\n"
+            "def saudacao(nome):\n    return f\"Olá, {nome}!\"\n\nprint(saudacao(\"mundo\"))\n"))
+    for d in ("Documentos/01_Pessoal", "Documentos/03_Trabalho", "Documentos/02_Estudos/02_Concursos",
+              "Documentos/02_Estudos/03_Faculdade", "Documentos/02_Estudos/01_Cursos_LIVRES/Design gráfico",
+              "Documentos/02_Estudos/01_Cursos_LIVRES/Inglês", "Área de trabalho", "Downloads",
+              "Músicas", "Vídeos", "Modelos", "Público"):
+        os.makedirs(os.path.join(home, d), exist_ok=True)
+
+
+def capture() -> int:
+    work = tempfile.mkdtemp(prefix="vitrine-")
+    home = os.path.join(work, "home")
+    shots = os.path.join(work, "shots")
+    dirs = {k: os.path.join(work, k) for k in ("config", "data", "cache", "state", "run")}
+    for d in (home, shots, *dirs.values()):
+        os.makedirs(d)
+    os.chmod(dirs["run"], 0o700)
+    seed_home(home)
+    ext = os.path.join(dirs["data"], "nautilus-python", "extensions")
+    os.makedirs(ext)
+    pkg = os.path.join(ext, "vitrine")
+    shutil.copytree(os.path.join(ROOT, "vitrine"), pkg, ignore=shutil.ignore_patterns("__pycache__"))
+    subprocess.run(["glib-compile-schemas", "--strict", os.path.join(pkg, "schemas")], check=True)
+    shutil.copy(os.path.join(ROOT, "nautilus-vitrine.py"), ext)
+    shutil.copy(os.path.join(ROOT, "tools", "shots_driver.py"), os.path.join(ext, "zz-vitrine-shots.py"))
+    with open(os.path.join(dirs["config"], "user-dirs.dirs"), "w", encoding="utf-8") as fh:
+        for key, name in (("DESKTOP", "Área de trabalho"), ("DOCUMENTS", "Documentos"),
+                          ("DOWNLOAD", "Downloads"), ("PICTURES", "Imagens"), ("MUSIC", "Músicas"),
+                          ("VIDEOS", "Vídeos"), ("TEMPLATES", "Modelos"), ("PUBLICSHARE", "Público")):
+            fh.write(f'XDG_{key}_DIR="$HOME/{name}"\n')
+    os.makedirs(os.path.join(dirs["config"], "gtk-3.0"))
+    with open(os.path.join(dirs["config"], "gtk-3.0", "bookmarks"), "w", encoding="utf-8") as fh:
+        from urllib.parse import quote
+        for name in ("Documentos", "Downloads", "Imagens", "Músicas", "Vídeos"):
+            fh.write(f"file://{quote(os.path.join(home, name))}\n")
+    env = {k: v for k, v in os.environ.items()
+           if k not in ("DISPLAY", "WAYLAND_DISPLAY", "DBUS_SESSION_BUS_ADDRESS")
+           and not k.startswith("VITRINE_")}
+    env.update(HOME=home, XDG_CONFIG_HOME=dirs["config"], XDG_DATA_HOME=dirs["data"],
+               XDG_CACHE_HOME=dirs["cache"], XDG_STATE_HOME=dirs["state"],
+               XDG_RUNTIME_DIR=dirs["run"], LANG="pt_BR.UTF-8", LANGUAGE="pt_BR",
+               GVFS_DISABLE_FUSE="1", GTK_A11Y="none", XDG_CURRENT_DESKTOP="GNOME",
+               VITRINE_SHOTS_OUT=shots)
+    log_path = os.path.join(work, "session.log")
+    try:
+        with open(log_path, "w", encoding="utf-8") as log:
+            subprocess.run(["dbus-run-session", "--", "timeout", "150", "mutter", "--headless", "--wayland",
+                            "--no-x11", "--virtual-monitor", "1600x1000", "--",
+                            "nautilus", "--new-window", home],
+                           env=env, cwd=home, stdout=log, stderr=log, stdin=subprocess.DEVNULL)
+        missing = [s for s in SCENES if not os.path.exists(os.path.join(shots, s + ".png"))]
+        if missing:
+            print("faltaram:", missing)
+            for path in (log_path, os.path.join(dirs["cache"], "nautilus-vitrine", "vitrine.log")):
+                if os.path.exists(path):
+                    print("---", os.path.basename(path))
+                    print("".join(open(path, encoding="utf-8", errors="replace").readlines()[-30:]))
+            return 1
+        os.makedirs(OUT, exist_ok=True)
+        for s in SCENES:
+            shutil.copy(os.path.join(shots, s + ".png"), OUT)
+        print("capturas:", ", ".join(SCENES))
+        return 0
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+
+
+def icons() -> None:
+    import gi
+    gi.require_version("GdkPixbuf", "2.0")
+    from gi.repository import GdkPixbuf
+    svg = os.path.join(ROOT, "vitrine", "assets", "nautilus-vitrine-logo.svg")
+    shutil.copy(svg, os.path.join(ROOT, "store", "icon.svg"))
+    for size in (256, 512):
+        pix = GdkPixbuf.Pixbuf.new_from_file_at_size(svg, size, size)
+        pix.savev(os.path.join(ROOT, "store", f"icon-{size}.png"), "png", [], [])
+    print("ícones: 256 e 512 px")
+
+
+if __name__ == "__main__":
+    os.makedirs(os.path.join(ROOT, "store"), exist_ok=True)
+    icons()
+    sys.exit(capture())
+__VITRINE_ARQUIVO_37__
+mkdir -p "tools"
+cat > 'tools/shots_driver.py' <<'__VITRINE_ARQUIVO_38__'
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
+
+"""Cenas das capturas. Carregado pelo nautilus-python só na sessão de teste criada por
+tools/screenshots.py (que copia este arquivo para lá); nunca é instalado."""
+
+import os
+
+from gi.repository import Adw, Gio, GLib, Gtk
+
+from vitrine import main, native, util
+
+OUT = os.environ.get("VITRINE_SHOTS_OUT", "")
+HOME = os.path.expanduser("~")
+
+
+def uri(*parts):
+    return Gio.File.new_for_path(os.path.join(HOME, *parts)).get_uri()
+
+
+def scenes(ctl):
+    """Gerador: cada `yield ms` espera a interface assentar."""
+    ext, cfg = ctl.ext, ctl.cfg
+    trip = ("Imagens", "Viagem")
+    course = ("Documentos", "02_Estudos", "01_Cursos_LIVRES", "Programação para iniciantes")
+
+    def shot(name):
+        ok = util.snapshot_png(ctl.win, os.path.join(OUT, name + ".png"))
+        util.log(f"captura {name}: {ok}")
+
+    def select(target):
+        native.select_uris(native.find_model(ctl.active_slot()), [target])
+
+    Adw.StyleManager.get_default().set_color_scheme(Adw.ColorScheme.FORCE_DARK)
+    ctl.win.unmaximize()
+    ctl.win.set_default_size(1400, 860)
+    ctl.set_preview_visible(False)
+    cfg.set("remember_per_folder", False)
+    for name, tag in (("Amanhecer na serra.png", "Vermelho"), ("Praia do norte.png", "Azul"),
+                      ("Vale verde.png", "Verde"), ("Fim de tarde.png", "Laranja"),
+                      ("Lago azul.png", "Azul"), ("Campos de lavanda.png", "Roxo")):
+        ext.tags.add([uri(*trip, name)], tag)
+    ctl.navigate(uri(*trip))
+    yield 1500
+    ctl.user_set_mode("list")   # a grade recriada já nasce com o zoom novo
+    yield 1500
+    ctl.user_set_mode("grid", "extra-large")
+    yield 1500
+    ctl.user_set_mode("list")
+    yield 1500
+    ctl.user_set_mode("grid", "extra-large")
+    yield 9000   # miniaturas
+    select(uri(*trip, "Praia do norte.png"))
+    yield 1200
+    shot("01-finder-icons-tags")
+
+    ctl.set_preview_visible(True)
+    ctl.navigate(uri(*course))
+    yield 1500
+    ctl.user_set_mode("columns")
+    yield 2500
+    select(uri(*course, "Cronograma de estudos do semestre.txt"))
+    yield 2500
+    shot("02-columns-preview")
+
+    ctl.navigate(uri(*trip))
+    yield 1500
+    ctl.user_set_mode("gallery")
+    yield 3000
+    item = next((i for i in ctl.gallery.items if i.name == "Amanhecer na serra.png"), None)
+    if item is not None:
+        ctl.gallery.select(item)
+    yield 3500
+    shot("03-gallery")
+
+    ctl.set_preview_visible(False)
+    ctl.user_set_mode("grid", "large")
+    yield 2500
+    ctl.open_settings("customize")
+    yield 2500
+    shot("04-preferences")
+    yield 300
+
+
+def start():
+    ext = main._ACTIVE_INSTANCE
+    ctl = next(iter(ext.windows.values()), None) if ext is not None else None
+    if ctl is None:
+        return GLib.SOURCE_CONTINUE
+    gen = scenes(ctl)
+
+    def step():
+        try:
+            GLib.timeout_add(next(gen), step)
+        except StopIteration:
+            Gtk.Application.get_default().quit()
+        except Exception as err:  # noqa: BLE001
+            util.log(f"ERRO nas capturas: {err!r}")
+            Gtk.Application.get_default().quit()
+        return GLib.SOURCE_REMOVE
+
+    GLib.timeout_add(1500, step)
+    return GLib.SOURCE_REMOVE
+
+
+if OUT:
+    GLib.timeout_add(300, start)
+__VITRINE_ARQUIVO_38__
+mkdir -p "tools"
+cat > 'tools/test_history.py' <<'__VITRINE_ARQUIVO_39__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
 # Licensed under the MIT License with Attribution Requirement - see LICENSE file
@@ -8977,9 +9283,9 @@ def run() -> bool:
 
 if __name__ == "__main__":
     sys.exit(0 if run() else 1)
-__VITRINE_ARQUIVO_37__
+__VITRINE_ARQUIVO_39__
 mkdir -p "tools"
-cat > 'tools/test_config.py' <<'__VITRINE_ARQUIVO_38__'
+cat > 'tools/test_config.py' <<'__VITRINE_ARQUIVO_40__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
 # Licensed under the MIT License with Attribution Requirement - see LICENSE file
@@ -9078,9 +9384,9 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
-__VITRINE_ARQUIVO_38__
+__VITRINE_ARQUIVO_40__
 mkdir -p "tools"
-cat > 'tools/test_tags.py' <<'__VITRINE_ARQUIVO_39__'
+cat > 'tools/test_tags.py' <<'__VITRINE_ARQUIVO_41__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
 # Licensed under the MIT License with Attribution Requirement - see LICENSE file
@@ -9189,9 +9495,9 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
-__VITRINE_ARQUIVO_39__
+__VITRINE_ARQUIVO_41__
 mkdir -p "tools"
-cat > 'tools/test_gallery.py' <<'__VITRINE_ARQUIVO_40__'
+cat > 'tools/test_gallery.py' <<'__VITRINE_ARQUIVO_42__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
 # Licensed under the MIT License with Attribution Requirement - see LICENSE file
@@ -9241,9 +9547,9 @@ order = [date_bucket(t, now)[0] for t in (now, at(2026, 11, 23), at(2026, 11, 19
 check("grupos do mais novo para o mais antigo", order, sorted(order))
 print(f"\n{sum(results)}/{len(results)} verificações passaram")
 sys.exit(0 if all(results) else 1)
-__VITRINE_ARQUIVO_40__
+__VITRINE_ARQUIVO_42__
 mkdir -p "tools"
-cat > 'tools/test_layout.py' <<'__VITRINE_ARQUIVO_41__'
+cat > 'tools/test_layout.py' <<'__VITRINE_ARQUIVO_43__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
 # Licensed under the MIT License with Attribution Requirement - see LICENSE file
@@ -9319,9 +9625,9 @@ check("pasta raiz (sem colunas anteriores)", p.strip_columns == 0 and p.name_wid
 
 print(f"\n{sum(results)}/{len(results)} verificações passaram")
 sys.exit(0 if all(results) else 1)
-__VITRINE_ARQUIVO_41__
+__VITRINE_ARQUIVO_43__
 mkdir -p "tools"
-cat > 'tools/build_bootstrap.py' <<'__VITRINE_ARQUIVO_42__'
+cat > 'tools/build_bootstrap.py' <<'__VITRINE_ARQUIVO_44__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
 # Licensed under the MIT License with Attribution Requirement - see LICENSE file
@@ -9342,6 +9648,8 @@ INCLUDE = [
     "nautilus-vitrine.py",
     "vitrine",
     "tools/smoke_test.py",
+    "tools/screenshots.py",
+    "tools/shots_driver.py",
     "tools/test_history.py",
     "tools/test_config.py",
     "tools/test_tags.py",
@@ -9452,8 +9760,8 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-__VITRINE_ARQUIVO_42__
-cat > 'install.sh' <<'__VITRINE_ARQUIVO_43__'
+__VITRINE_ARQUIVO_44__
+cat > 'install.sh' <<'__VITRINE_ARQUIVO_45__'
 #!/usr/bin/env bash
 # Instala a Vitrine para o seu usuário (não precisa de root, exceto para o nautilus-python).
 #
@@ -9524,8 +9832,8 @@ if [[ "$RESTART" == 1 ]]; then
   (setsid nautilus >/dev/null 2>&1 &)
 fi
 echo "Pronto. Log: ${XDG_CACHE_HOME:-$HOME/.cache}/nautilus-vitrine/vitrine.log"
-__VITRINE_ARQUIVO_43__
-cat > 'uninstall.sh' <<'__VITRINE_ARQUIVO_44__'
+__VITRINE_ARQUIVO_45__
+cat > 'uninstall.sh' <<'__VITRINE_ARQUIVO_46__'
 #!/usr/bin/env bash
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
@@ -9542,15 +9850,15 @@ if [[ "${1:-}" == "--purge" ]]; then
 fi
 nautilus -q 2>/dev/null || true
 echo "Vitrine removida. Abra o Arquivos de novo para voltar ao Nautilus original."
-__VITRINE_ARQUIVO_44__
+__VITRINE_ARQUIVO_46__
 mkdir -p ".vscode"
-cat > '.vscode/extensions.json' <<'__VITRINE_ARQUIVO_45__'
+cat > '.vscode/extensions.json' <<'__VITRINE_ARQUIVO_47__'
 {
   "recommendations": ["ms-python.python", "ms-python.vscode-pylance"]
 }
-__VITRINE_ARQUIVO_45__
+__VITRINE_ARQUIVO_47__
 mkdir -p ".vscode"
-cat > '.vscode/settings.json' <<'__VITRINE_ARQUIVO_46__'
+cat > '.vscode/settings.json' <<'__VITRINE_ARQUIVO_48__'
 {
   "python.defaultInterpreterPath": "/usr/bin/python3",
   "python.analysis.extraPaths": ["${workspaceFolder}"],
@@ -9558,9 +9866,9 @@ cat > '.vscode/settings.json' <<'__VITRINE_ARQUIVO_46__'
   "editor.rulers": [100],
   "[python]": { "editor.tabSize": 4 }
 }
-__VITRINE_ARQUIVO_46__
+__VITRINE_ARQUIVO_48__
 mkdir -p ".vscode"
-cat > '.vscode/tasks.json' <<'__VITRINE_ARQUIVO_47__'
+cat > '.vscode/tasks.json' <<'__VITRINE_ARQUIVO_49__'
 {
   // Ctrl+Shift+P → "Tasks: Run Task" para ver estas tarefas.
   // Ctrl+Shift+B roda a tarefa padrão (instalar em modo dev + reiniciar o Nautilus).
@@ -9631,25 +9939,46 @@ cat > '.vscode/tasks.json' <<'__VITRINE_ARQUIVO_47__'
     }
   ]
 }
-__VITRINE_ARQUIVO_47__
-cat > 'README.md' <<'__VITRINE_ARQUIVO_48__'
-<p align="center">
-  <img src="vitrine/assets/nautilus-vitrine-logo.svg" width="96" alt="Logo da Vitrine para Nautilus">
-</p>
+__VITRINE_ARQUIVO_49__
+cat > 'README.md' <<'__VITRINE_ARQUIVO_50__'
+<p align="center"><img src="vitrine/assets/nautilus-vitrine-mark.svg" width="128" alt="Vitrine for Nautilus icon"></p>
 
 # Vitrine para Nautilus
 
-**Modo Colunas, painel de pré-visualização, visualização por pasta e "Meu computador" para o Arquivos (Nautilus) do GNOME, inspirados no Finder do macOS, sem perder nenhuma função nativa.**
+**A Finder-inspired extension for GNOME Files (Nautilus) with a capsule toolbar, column and gallery views, colored tags, a preview pane and a My Computer page.**
 
 ![Nautilus 51](https://img.shields.io/badge/Nautilus-51-4a86cf)
 ![Fedora 45](https://img.shields.io/badge/Fedora-45-51a2da)
 ![Python](https://img.shields.io/badge/Python-3-3776ab)
 [![Licença MIT com atribuição obrigatória](https://img.shields.io/badge/licen%C3%A7a-MIT%20com%20atribui%C3%A7%C3%A3o-green)](LICENSE)
 
-<!-- Capturas de tela: salve as imagens em docs/ e descomente as linhas abaixo.
-![Modo Colunas com pré-visualização](docs/colunas.png)
-![Pasta Imagens em ícones grandes](docs/imagens.png)
--->
+| Finder style with tags | Column view with preview |
+| --- | --- |
+| ![Finder style with tags](store/screenshots/01-finder-icons-tags.png) | ![Column view with preview](store/screenshots/02-columns-preview.png) |
+
+| Gallery grouped by date | Preferences |
+| --- | --- |
+| ![Gallery grouped by date](store/screenshots/03-gallery.png) | ![Preferences](store/screenshots/04-preferences.png) |
+
+## Description
+
+Vitrine is a Nautilus extension inspired by the macOS Finder. It adds to GNOME Files without replacing it: the current folder is always shown by Nautilus' own views, so context menus, rename, drag and drop, undo, scripts and other extensions keep working.
+
+The Finder style, on by default, brings a toolbar with capsule buttons, the folder name in bold, a view switcher and a sidebar with colored tags. Switching back to the standard Nautilus look applies instantly and removes everything the style added.
+
+Column view shows the parent folders side by side and gives priority to file names: when space is tight, secondary columns and the preview pane make room on their own. Gallery view shows a large preview over a strip of thumbnails grouped by date, type, size or tag.
+
+Colored tags are stored in the standard user.xdg.tags attribute, so they also work in other file managers. Apply them from the context menu, the toolbar or by dragging files onto a tag in the sidebar.
+
+The preview pane shows images, text, video and PDF thumbnails, folder contents and details next to the list. Each folder remembers its view and icon size. My Computer gathers your folders, drives and devices on one page, shows free space, tells you when a new device is connected, and is part of the Back and Forward history.
+
+The interface is currently in Brazilian Portuguese.
+
+---
+
+## Em português
+
+**Modo Colunas, painel de pré-visualização, visualização por pasta e "Meu computador" para o Arquivos (Nautilus) do GNOME, inspirados no Finder do macOS, sem perder nenhuma função nativa.**
 
 A Vitrine é uma extensão para o **Nautilus 51** (e, em princípio, o 50). Ela acrescenta ao gerenciador de arquivos do GNOME recursos que fazem falta para quem vem do macOS ou do Windows:
 
@@ -9950,6 +10279,8 @@ vitrine/
   util.py               log, varredura de widgets, operações D-Bus
   selftest.py           autoteste dentro do Nautilus real
 tools/
+  screenshots.py        refaz as capturas e os ícones da ficha numa sessão isolada
+  shots_driver.py       cenas das capturas (só roda na sessão de teste)
   smoke_test.py         colunas, preview e página Sobre fora do Nautilus
   test_history.py       testes do histórico de Voltar/Avançar
   test_config.py        testes das preferências (GSettings)
@@ -9957,6 +10288,7 @@ tools/
   test_gallery.py       testes dos grupos de data da Galeria
   test_layout.py        testes do orçamento de largura do modo Colunas
   build_bootstrap.py    gera o criar-vitrine.sh
+store/                  ficha de publicação: descrição, legendas, ícones e capturas
 packaging/
   nautilus-vitrine.spec receita do pacote RPM
 .copr/Makefile          build automático no COPR
@@ -9999,6 +10331,14 @@ Depois de alguns segundos, veja o resultado:
 
 ```bash
 grep SELFTEST ~/.cache/nautilus-vitrine/vitrine.log
+```
+
+### Ficha de publicação
+
+A pasta `store/` tem a descrição, as legendas, os ícones e as capturas. Para refazer as capturas e os ícones (o Nautilus roda numa sessão isolada, sem tela e com arquivos de exemplo; nada seu aparece):
+
+```bash
+python3 tools/screenshots.py
 ```
 
 ### Empacotamento (RPM / COPR)
@@ -10090,8 +10430,8 @@ A técnica de injeção na janela foi inspirada no projeto **[My Computer for Na
 ## Licença / License
 
 [MIT com atribuição obrigatória / MIT with Attribution Requirement](LICENSE) — Copyright (c) 2026 Vinícius de Souza Bispo
-__VITRINE_ARQUIVO_48__
-cat > 'LICENSE' <<'__VITRINE_ARQUIVO_49__'
+__VITRINE_ARQUIVO_50__
+cat > 'LICENSE' <<'__VITRINE_ARQUIVO_51__'
 MIT License with Attribution Requirement
 
 Copyright (c) 2026 Vinícius de Souza Bispo
@@ -10135,8 +10475,8 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-__VITRINE_ARQUIVO_49__
-cat > 'THIRD-PARTY-NOTICES.md' <<'__VITRINE_ARQUIVO_50__'
+__VITRINE_ARQUIVO_51__
+cat > 'THIRD-PARTY-NOTICES.md' <<'__VITRINE_ARQUIVO_52__'
 # Avisos de terceiros / Third-party notices
 
 A técnica de injeção na janela foi inspirada no projeto
@@ -10165,16 +10505,16 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
-__VITRINE_ARQUIVO_50__
-cat > '.gitignore' <<'__VITRINE_ARQUIVO_51__'
+__VITRINE_ARQUIVO_52__
+cat > '.gitignore' <<'__VITRINE_ARQUIVO_53__'
 __pycache__/
 *.pyc
 *.tmp
 dist/
 dist-build.log
 gschemas.compiled
-__VITRINE_ARQUIVO_51__
-cat > 'Makefile' <<'__VITRINE_ARQUIVO_52__'
+__VITRINE_ARQUIVO_53__
+cat > 'Makefile' <<'__VITRINE_ARQUIVO_54__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
 # Licensed under the MIT License with Attribution Requirement - see LICENSE file
@@ -10213,9 +10553,9 @@ install-rpm:
 
 clean:
 	rm -rf $(DIST)
-__VITRINE_ARQUIVO_52__
+__VITRINE_ARQUIVO_54__
 mkdir -p "packaging"
-cat > 'packaging/nautilus-vitrine.spec' <<'__VITRINE_ARQUIVO_53__'
+cat > 'packaging/nautilus-vitrine.spec' <<'__VITRINE_ARQUIVO_55__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
 # Licensed under the MIT License with Attribution Requirement - see LICENSE file
@@ -10224,7 +10564,7 @@ cat > 'packaging/nautilus-vitrine.spec' <<'__VITRINE_ARQUIVO_53__'
 %global extdir %{_datadir}/nautilus-python/extensions
 
 Name:           nautilus-vitrine
-Version:        0.4.1
+Version:        0.4.2
 Release:        1%{?dist}
 Summary:        Finder-style look, column and gallery views, tags and preview pane for GNOME Files
 
@@ -10279,6 +10619,11 @@ glib-compile-schemas --strict %{buildroot}%{extdir}/vitrine/schemas
 %{extdir}/vitrine/
 
 %changelog
+* Sun Nov 29 2026 Vinicius Bispo - 0.4.2-1
+- Painel de pré-visualização: a largura gravada é a real, só muda ao arrastar a
+  alça e volta à escolhida quando a janela tem espaço
+- Ficha de publicação (store/) e capturas numa sessão isolada
+
 * Thu Nov 26 2026 Vinicius Bispo - 0.4.1-1
 - Modo Colunas: o nome tem prioridade (Tamanho/Modificado, colunas anteriores e
   painel de pré-visualização cedem espaço; o painel recolhe e volta sozinho)
@@ -10305,9 +10650,9 @@ glib-compile-schemas --strict %{buildroot}%{extdir}/vitrine/schemas
 
 * Wed Nov 11 2026 Vinicius Bispo - 0.1.0-1
 - Primeira versão: modo Colunas, painel de pré-visualização e visualização por pasta
-__VITRINE_ARQUIVO_53__
+__VITRINE_ARQUIVO_55__
 mkdir -p ".copr"
-cat > '.copr/Makefile' <<'__VITRINE_ARQUIVO_54__'
+cat > '.copr/Makefile' <<'__VITRINE_ARQUIVO_56__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
 # Licensed under the MIT License with Attribution Requirement - see LICENSE file
@@ -10327,7 +10672,7 @@ srpm:
 	rpmbuild -bs $(SPEC) \
 		--define "_sourcedir $(outdir)" \
 		--define "_srcrpmdir $(outdir)"
-__VITRINE_ARQUIVO_54__
+__VITRINE_ARQUIVO_56__
 
 chmod +x install.sh uninstall.sh
 echo "Projeto criado em $TARGET"

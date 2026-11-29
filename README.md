@@ -1,20 +1,41 @@
-<p align="center">
-  <img src="vitrine/assets/nautilus-vitrine-logo.svg" width="96" alt="Logo da Vitrine para Nautilus">
-</p>
+<p align="center"><img src="vitrine/assets/nautilus-vitrine-mark.svg" width="128" alt="Vitrine for Nautilus icon"></p>
 
 # Vitrine para Nautilus
 
-**Modo Colunas, painel de pré-visualização, visualização por pasta e "Meu computador" para o Arquivos (Nautilus) do GNOME, inspirados no Finder do macOS, sem perder nenhuma função nativa.**
+**A Finder-inspired extension for GNOME Files (Nautilus) with a capsule toolbar, column and gallery views, colored tags, a preview pane and a My Computer page.**
 
 ![Nautilus 51](https://img.shields.io/badge/Nautilus-51-4a86cf)
 ![Fedora 45](https://img.shields.io/badge/Fedora-45-51a2da)
 ![Python](https://img.shields.io/badge/Python-3-3776ab)
 [![Licença MIT com atribuição obrigatória](https://img.shields.io/badge/licen%C3%A7a-MIT%20com%20atribui%C3%A7%C3%A3o-green)](LICENSE)
 
-<!-- Capturas de tela: salve as imagens em docs/ e descomente as linhas abaixo.
-![Modo Colunas com pré-visualização](docs/colunas.png)
-![Pasta Imagens em ícones grandes](docs/imagens.png)
--->
+| Finder style with tags | Column view with preview |
+| --- | --- |
+| ![Finder style with tags](store/screenshots/01-finder-icons-tags.png) | ![Column view with preview](store/screenshots/02-columns-preview.png) |
+
+| Gallery grouped by date | Preferences |
+| --- | --- |
+| ![Gallery grouped by date](store/screenshots/03-gallery.png) | ![Preferences](store/screenshots/04-preferences.png) |
+
+## Description
+
+Vitrine is a Nautilus extension inspired by the macOS Finder. It adds to GNOME Files without replacing it: the current folder is always shown by Nautilus' own views, so context menus, rename, drag and drop, undo, scripts and other extensions keep working.
+
+The Finder style, on by default, brings a toolbar with capsule buttons, the folder name in bold, a view switcher and a sidebar with colored tags. Switching back to the standard Nautilus look applies instantly and removes everything the style added.
+
+Column view shows the parent folders side by side and gives priority to file names: when space is tight, secondary columns and the preview pane make room on their own. Gallery view shows a large preview over a strip of thumbnails grouped by date, type, size or tag.
+
+Colored tags are stored in the standard user.xdg.tags attribute, so they also work in other file managers. Apply them from the context menu, the toolbar or by dragging files onto a tag in the sidebar.
+
+The preview pane shows images, text, video and PDF thumbnails, folder contents and details next to the list. Each folder remembers its view and icon size. My Computer gathers your folders, drives and devices on one page, shows free space, tells you when a new device is connected, and is part of the Back and Forward history.
+
+The interface is currently in Brazilian Portuguese.
+
+---
+
+## Em português
+
+**Modo Colunas, painel de pré-visualização, visualização por pasta e "Meu computador" para o Arquivos (Nautilus) do GNOME, inspirados no Finder do macOS, sem perder nenhuma função nativa.**
 
 A Vitrine é uma extensão para o **Nautilus 51** (e, em princípio, o 50). Ela acrescenta ao gerenciador de arquivos do GNOME recursos que fazem falta para quem vem do macOS ou do Windows:
 
@@ -315,6 +336,8 @@ vitrine/
   util.py               log, varredura de widgets, operações D-Bus
   selftest.py           autoteste dentro do Nautilus real
 tools/
+  screenshots.py        refaz as capturas e os ícones da ficha numa sessão isolada
+  shots_driver.py       cenas das capturas (só roda na sessão de teste)
   smoke_test.py         colunas, preview e página Sobre fora do Nautilus
   test_history.py       testes do histórico de Voltar/Avançar
   test_config.py        testes das preferências (GSettings)
@@ -322,6 +345,7 @@ tools/
   test_gallery.py       testes dos grupos de data da Galeria
   test_layout.py        testes do orçamento de largura do modo Colunas
   build_bootstrap.py    gera o criar-vitrine.sh
+store/                  ficha de publicação: descrição, legendas, ícones e capturas
 packaging/
   nautilus-vitrine.spec receita do pacote RPM
 .copr/Makefile          build automático no COPR
@@ -364,6 +388,14 @@ Depois de alguns segundos, veja o resultado:
 
 ```bash
 grep SELFTEST ~/.cache/nautilus-vitrine/vitrine.log
+```
+
+### Ficha de publicação
+
+A pasta `store/` tem a descrição, as legendas, os ícones e as capturas. Para refazer as capturas e os ícones (o Nautilus roda numa sessão isolada, sem tela e com arquivos de exemplo; nada seu aparece):
+
+```bash
+python3 tools/screenshots.py
 ```
 
 ### Empacotamento (RPM / COPR)
