@@ -1,3 +1,7 @@
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 %global extdir %{_datadir}/nautilus-python/extensions
 
 Name:           nautilus-vitrine
@@ -50,7 +54,7 @@ glib-compile-schemas --strict %{buildroot}%{extdir}/vitrine/schemas
 %py_byte_compile %{python3} %{buildroot}%{extdir}/vitrine
 
 %files
-%license LICENSE
+%license LICENSE THIRD-PARTY-NOTICES.md
 %doc README.md
 %{extdir}/nautilus-vitrine.py
 %{extdir}/vitrine/

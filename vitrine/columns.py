@@ -1,3 +1,7 @@
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Modo Colunas (estilo Finder) em formato híbrido.
 
 À esquerda ficam colunas leves com as pastas-pai do local atual. A pasta atual

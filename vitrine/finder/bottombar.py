@@ -1,3 +1,7 @@
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Barras de baixo do estilo Finder (opcionais, desligadas de fábrica como no macOS):
 
   * barra de caminho: a hierarquia da pasta atual, clicável

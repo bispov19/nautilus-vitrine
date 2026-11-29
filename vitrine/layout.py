@@ -1,3 +1,7 @@
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Orçamento de largura do modo Colunas: o NOME tem prioridade.
 
 No modo Colunas a largura da janela é dividida em três partes:

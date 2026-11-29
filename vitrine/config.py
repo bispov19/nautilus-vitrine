@@ -1,3 +1,7 @@
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Preferências (GSettings) e regras de visualização por pasta (JSON).
 
 Preferências: schema io.github.bispov19.NautilusVitrine, que vem dentro da extensão

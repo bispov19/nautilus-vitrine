@@ -1,3 +1,7 @@
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Testes das preferências em GSettings (sem tocar nas suas preferências reais).
 
     python3 tools/test_config.py

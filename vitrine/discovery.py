@@ -1,3 +1,7 @@
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Descoberta automática de pastas: olha uma amostra dos arquivos (tipo MIME pela
 extensão, sem ler o conteúdo) e diz se a pasta é de mídia, de documentos ou mista.
 

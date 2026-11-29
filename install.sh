@@ -4,6 +4,10 @@
 #   ./install.sh          copia os arquivos
 #   ./install.sh --dev    cria links simbólicos (edite no VS Code e só reinicie o Nautilus)
 #   ./install.sh --no-restart
+#
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

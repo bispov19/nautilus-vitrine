@@ -1,3 +1,7 @@
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Histórico de Voltar/Avançar que inclui o Meu computador.
 
 O Meu computador é uma página que a Vitrine põe *por cima* da lista do Nautilus, então

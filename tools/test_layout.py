@@ -1,3 +1,7 @@
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Testes do orçamento de largura do modo Colunas (sem GTK).
 
     python3 tools/test_layout.py

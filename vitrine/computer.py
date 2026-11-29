@@ -1,3 +1,7 @@
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Página "Meu computador": pastas, discos e dispositivos (com uso de espaço) e
 aviso quando um pen drive, HD externo, cartão ou celular é conectado."""
 

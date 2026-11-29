@@ -1,3 +1,7 @@
+# Vitrine para Nautilus
+# Copyright (c) 2026 Vinícius de Souza Bispo
+# Licensed under the MIT License - see LICENSE file
+
 """Etiquetas coloridas, guardadas no atributo estendido padrão `user.xdg.tags`.
 
 O atributo guarda os *nomes* das etiquetas separados por vírgula (o mesmo formato do
