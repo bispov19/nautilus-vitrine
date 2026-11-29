@@ -698,8 +698,8 @@ class ComputerPage(Gtk.ScrolledWindow):
         first = None
         for value, title, subtitle in (
                 ("finder", "Finder (macOS)",
-                 "Botões da janela à esquerda, barra de ferramentas em cápsulas, "
-                 "barra lateral no estilo do Finder"),
+                 "Barra de ferramentas em cápsulas, barra lateral com etiquetas "
+                 "e visual no estilo do Finder"),
                 ("nautilus", "Nautilus padrão",
                  "O visual original do Nautilus. Colunas, pré-visualização e Meu computador "
                  "continuam conforme as opções abaixo")):

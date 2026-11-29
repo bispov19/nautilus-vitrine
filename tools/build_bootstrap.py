@@ -18,6 +18,8 @@ INCLUDE = [
     "nautilus-vitrine.py",
     "vitrine",
     "tools/smoke_test.py",
+    "tools/screenshots.py",
+    "tools/shots_driver.py",
     "tools/test_history.py",
     "tools/test_config.py",
     "tools/test_tags.py",

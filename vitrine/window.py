@@ -10,7 +10,10 @@ from __future__ import annotations
 import gettext
 import os
 
-from gi.repository import Adw, Gdk, Gio, GLib, Gtk
+import gi
+
+gi.require_version("Graphene", "1.0")
+from gi.repository import Adw, Gdk, Gio, GLib, Graphene, Gtk  # noqa: E402
 
 from . import discovery, layout, native, util
 from .columns import ColumnStrip
@@ -52,6 +55,7 @@ class WindowController:
         self._syncing_buttons = False
         self._setting_pos = False
         self._pos_initialized = False
+        self._dragging_handle = False
         self._reveal_target: tuple[str, str] | None = None
         self._reveal_source = 0
         self._media_cache: dict[str, bool] = {}
@@ -75,7 +79,6 @@ class WindowController:
         self._layout_source = 0
         self._preview_auto_hidden = False
         self._preview_forced = False
-        self._preview_width_touched = False
         self._secondary_width = layout.SECONDARY_DEFAULT
         self._tag_visible: str | None = None
         self.tag_sidebar = None  # seção Etiquetas (só no estilo Finder)
@@ -142,6 +145,12 @@ class WindowController:
         self.paned.set_shrink_end_child(False)
         self.paned.connect("notify::max-position", self._on_paned_max)
         self.paned.connect("notify::position", self._on_paned_pos)
+        # A largura só vira preferência quando o usuário arrasta a alça: o GTK também muda
+        # a posição sozinho (janela estreita espreme o painel).
+        pointer = Gtk.EventControllerLegacy()
+        pointer.set_propagation_phase(Gtk.PropagationPhase.CAPTURE)
+        pointer.connect("event", self._on_paned_pointer)
+        self.win.add_controller(pointer)  # na janela: a alça do Paned consome o clique
         # Recalcula o orçamento do modo Colunas quando a largura muda. Um tick callback
         # (só compara um número por quadro) pega todos os casos; o notify::max-position
         # do Paned não é emitido quando o painel está escondido.
@@ -1116,20 +1125,36 @@ class WindowController:
     def _on_paned_max(self, *_a) -> None:
         if self._pos_initialized or self.paned is None or not self.preview.get_visible():
             return
-        maxpos = self.paned.get_property("max-position")
-        if maxpos <= 0:
-            return
-        width = int(self.cfg.get("preview_width"))
-        self._setting_pos = True
-        self.paned.set_position(max(200, maxpos - width))
-        self._setting_pos = False
-        self._pos_initialized = True
+        if self.paned.get_width() > 0:
+            self._set_preview_width(int(self.cfg.get("preview_width")))
+
+    def _on_paned_pointer(self, ctrl, _event) -> bool:
+        event = ctrl.get_current_event()  # o argumento do sinal chega vazio no PyGObject
+        if event is None:
+            return False
+        kind = event.get_event_type()
+        if kind == Gdk.EventType.BUTTON_PRESS:
+            self._dragging_handle = bool(self._pointer_on_handle(event))
+        elif kind == Gdk.EventType.BUTTON_RELEASE:
+            self._dragging_handle = False
+        return False
+
+    @guarded
+    def _pointer_on_handle(self, event) -> bool:
+        ok, x, y = event.get_position()
+        if not ok or not self.preview.get_mapped():
+            return False
+        dx, dy = self.win.get_surface_transform()
+        point = self.win.compute_point(self.paned, Graphene.Point().init(x - dx, y - dy))
+        return bool(point[0]) and abs(point[1].x - self.paned.get_position()) <= 10
 
     @guarded
     def _on_paned_pos(self, *_a) -> None:
-        if self._setting_pos or not self._pos_initialized or not self.preview.get_visible():
+        if (self._setting_pos or not self._dragging_handle or not self._pos_initialized
+                or not self.preview.get_visible()):
             return
-        width = self.paned.get_property("max-position") - self.paned.get_position()
+        # Não dá para usar max-position: ele já desconta a largura mínima do painel.
+        width = self.paned.get_width() - 1 - self.paned.get_position()
         if 180 <= width <= 1200 and width != self.cfg.get("preview_width"):
             self.cfg.set("preview_width", int(width))
 
@@ -1210,9 +1235,10 @@ class WindowController:
             self._preview_auto_hidden = False
             if self.cfg.get("preview_visible") and not self.gallery_on:
                 self.preview.set_visible(True)
-        if self._preview_width_touched and self.preview is not None and self.preview.get_visible():
+        if (self.preview is not None and self.preview.get_visible() and self._pos_initialized
+                and not self._dragging_handle and self.paned is not None):
+            # Janela estreita espreme o painel: com espaço, volta à largura escolhida.
             self._set_preview_width(int(self.cfg.get("preview_width")))
-            self._preview_width_touched = False
         self._preview_forced = False
 
     def _set_preview_width(self, w: int) -> None:
@@ -1227,7 +1253,6 @@ class WindowController:
             self.paned.set_position(target)
             self._setting_pos = False
         self._pos_initialized = True
-        self._preview_width_touched = w != int(self.cfg.get("preview_width"))
 
     def _native_columnview(self):
         slot = self.active_slot()
