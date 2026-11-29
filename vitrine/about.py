@@ -108,7 +108,7 @@ def build_about_page() -> Adw.PreferencesPage:
     page.add(links)
 
     credits = Adw.PreferencesGroup(title="Créditos")
-    credits.add(_row("Vini", "Web Developer · Autor e mantenedor", "avatar-default-symbolic"))
+    credits.add(_row("ViniB19", "Web Developer · Autor e mantenedor", "avatar-default-symbolic"))
     credits.add(_row("Recursos", FEATURES, "starred-symbolic"))
     credits.add(_row("Aviso", "A Vitrine é um projeto independente e de código aberto. "
                      "Não é afiliada ao GNOME nem à Apple.", "dialog-information-symbolic"))
