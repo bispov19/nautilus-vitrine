@@ -1,6 +1,7 @@
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 
 """Preferências (GSettings) e regras de visualização por pasta (JSON).
 

@@ -1,6 +1,7 @@
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 
 """Testes das preferências em GSettings (sem tocar nas suas preferências reais).
 

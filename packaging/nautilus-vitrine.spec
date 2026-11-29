@@ -1,6 +1,7 @@
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 
 %global extdir %{_datadir}/nautilus-python/extensions
 
@@ -9,7 +10,7 @@ Version:        0.4.1
 Release:        1%{?dist}
 Summary:        Finder-style look, column and gallery views, tags and preview pane for GNOME Files
 
-License:        MIT
+License:        LicenseRef-MIT-Attribution
 URL:            https://github.com/bispov19/nautilus-vitrine
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 
