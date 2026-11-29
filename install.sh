@@ -7,7 +7,8 @@
 #
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

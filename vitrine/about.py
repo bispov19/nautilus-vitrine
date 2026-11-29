@@ -1,6 +1,7 @@
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 
 """Página "Sobre" do diálogo de personalização.
 
@@ -19,7 +20,7 @@ from . import __version__
 from .util import ASSETS, log
 
 REPO_URL = "https://github.com/bispov19/nautilus-vitrine"
-LICENSE = "MIT"
+LICENSE = "MIT com atribuição obrigatória"
 FEATURES = ("Modo Colunas · Painel de pré-visualização · Visualização por pasta · "
             "Descoberta automática de pastas · Meu computador · Aviso de dispositivo novo")
 

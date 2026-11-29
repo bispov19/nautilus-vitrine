@@ -12,7 +12,8 @@
 #
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 set -euo pipefail
 
 TARGET="$HOME/nautilus-vitrine"
@@ -36,7 +37,8 @@ echo "Criando arquivos em $TARGET …"
 cat > 'nautilus-vitrine.py' <<'__VITRINE_ARQUIVO_0__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 
 """Vitrine para Nautilus: modo Colunas, pré-visualização lateral e visualização por pasta.
 
@@ -55,7 +57,8 @@ mkdir -p "vitrine"
 cat > 'vitrine/__init__.py' <<'__VITRINE_ARQUIVO_1__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 
 """Vitrine para Nautilus."""
 
@@ -67,7 +70,8 @@ mkdir -p "vitrine"
 cat > 'vitrine/about.py' <<'__VITRINE_ARQUIVO_2__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 
 """Página "Sobre" do diálogo de personalização.
 
@@ -86,7 +90,7 @@ from . import __version__
 from .util import ASSETS, log
 
 REPO_URL = "https://github.com/bispov19/nautilus-vitrine"
-LICENSE = "MIT"
+LICENSE = "MIT com atribuição obrigatória"
 FEATURES = ("Modo Colunas · Painel de pré-visualização · Visualização por pasta · "
             "Descoberta automática de pastas · Meu computador · Aviso de dispositivo novo")
 
@@ -185,7 +189,8 @@ mkdir -p "vitrine"
 cat > 'vitrine/columns.py' <<'__VITRINE_ARQUIVO_3__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 
 """Modo Colunas (estilo Finder) em formato híbrido.
 
@@ -657,7 +662,8 @@ mkdir -p "vitrine"
 cat > 'vitrine/computer.py' <<'__VITRINE_ARQUIVO_4__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 
 """Página "Meu computador": pastas, discos e dispositivos (com uso de espaço) e
 aviso quando um pen drive, HD externo, cartão ou celular é conectado."""
@@ -1523,7 +1529,8 @@ mkdir -p "vitrine"
 cat > 'vitrine/config.py' <<'__VITRINE_ARQUIVO_5__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 
 """Preferências (GSettings) e regras de visualização por pasta (JSON).
 
@@ -1889,7 +1896,8 @@ mkdir -p "vitrine"
 cat > 'vitrine/discovery.py' <<'__VITRINE_ARQUIVO_6__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 
 """Descoberta automática de pastas: olha uma amostra dos arquivos (tipo MIME pela
 extensão, sem ler o conteúdo) e diz se a pasta é de mídia, de documentos ou mista.
@@ -2003,7 +2011,8 @@ mkdir -p "vitrine"
 cat > 'vitrine/gallery.py' <<'__VITRINE_ARQUIVO_7__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 
 """Visualização em Galeria (Ctrl+4): imagem grande do item selecionado, faixa de
 miniaturas rolável embaixo (com cabeçalhos de grupo: Hoje, Ontem, Últimos 7 dias…) e
@@ -2513,7 +2522,8 @@ mkdir -p "vitrine"
 cat > 'vitrine/history.py' <<'__VITRINE_ARQUIVO_8__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 
 """Histórico de Voltar/Avançar que inclui o Meu computador.
 
@@ -2687,7 +2697,8 @@ mkdir -p "vitrine"
 cat > 'vitrine/imageload.py' <<'__VITRINE_ARQUIVO_9__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 
 """Carregamento rápido de imagens para o preview.
 
@@ -2876,7 +2887,8 @@ mkdir -p "vitrine"
 cat > 'vitrine/layout.py' <<'__VITRINE_ARQUIVO_10__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 
 """Orçamento de largura do modo Colunas: o NOME tem prioridade.
 
@@ -2971,7 +2983,8 @@ mkdir -p "vitrine"
 cat > 'vitrine/main.py' <<'__VITRINE_ARQUIVO_11__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 
 """Ponto central: descobre as janelas do Nautilus e oferece o menu "Visualização desta pasta"."""
 
@@ -3405,7 +3418,8 @@ mkdir -p "vitrine"
 cat > 'vitrine/native.py' <<'__VITRINE_ARQUIVO_12__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 
 """Ponte com as partes internas do Nautilus (aba/slot, modo de visualização, seleção).
 
@@ -3666,7 +3680,8 @@ mkdir -p "vitrine"
 cat > 'vitrine/preview.py' <<'__VITRINE_ARQUIVO_13__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 
 """Painel de pré-visualização à direita: imagem, texto, miniatura de vídeo/PDF e informações."""
 
@@ -4197,7 +4212,8 @@ mkdir -p "vitrine"
 cat > 'vitrine/selftest.py' <<'__VITRINE_ARQUIVO_14__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 
 """Autoteste dentro do Nautilus real. Só roda com VITRINE_SELFTEST=1.
 
@@ -5031,7 +5047,8 @@ mkdir -p "vitrine"
 cat > 'vitrine/tags.py' <<'__VITRINE_ARQUIVO_15__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 
 """Etiquetas coloridas, guardadas no atributo estendido padrão `user.xdg.tags`.
 
@@ -5345,7 +5362,8 @@ mkdir -p "vitrine"
 cat > 'vitrine/tagui.py' <<'__VITRINE_ARQUIVO_16__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 
 """Telas das etiquetas: botão da barra de ferramentas, seção da barra lateral, página
 com os arquivos de uma etiqueta e a tela "Todas as etiquetas…".
@@ -5775,7 +5793,8 @@ mkdir -p "vitrine"
 cat > 'vitrine/util.py' <<'__VITRINE_ARQUIVO_17__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 
 """Utilitários: log, varredura da árvore de widgets e operações de arquivo nativas."""
 
@@ -6035,7 +6054,8 @@ mkdir -p "vitrine"
 cat > 'vitrine/window.py' <<'__VITRINE_ARQUIVO_18__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 
 """Controlador por janela: injeta Colunas + Pré-visualização e aplica as regras por pasta."""
 
@@ -7317,7 +7337,8 @@ cat > 'vitrine/assets/about.css' <<'__VITRINE_ARQUIVO_19__'
 /*
  * Vitrine para Nautilus
  * Copyright (c) 2026 Vinícius de Souza Bispo
- * Licensed under the MIT License - see LICENSE file
+ * Licensed under the MIT License with Attribution Requirement - see LICENSE file
+ * SPDX-License-Identifier: LicenseRef-MIT-Attribution
  */
 
 /* Card principal da página "Sobre" (vitrine/about.py).
@@ -7335,7 +7356,8 @@ cat > 'vitrine/assets/finder.css' <<'__VITRINE_ARQUIVO_20__'
 /*
  * Vitrine para Nautilus
  * Copyright (c) 2026 Vinícius de Souza Bispo
- * Licensed under the MIT License - see LICENSE file
+ * Licensed under the MIT License with Attribution Requirement - see LICENSE file
+ * SPDX-License-Identifier: LicenseRef-MIT-Attribution
  */
 
 /* Estilo "Finder (macOS)" da Vitrine.
@@ -7618,7 +7640,8 @@ mkdir -p "vitrine/finder"
 cat > 'vitrine/finder/__init__.py' <<'__VITRINE_ARQUIVO_32__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 
 """Estilo "Finder (macOS)": visual e ferramentas inspirados no Finder, por cima do
 Nautilus, e removível a qualquer momento.
@@ -7972,7 +7995,8 @@ mkdir -p "vitrine/finder"
 cat > 'vitrine/finder/bottombar.py' <<'__VITRINE_ARQUIVO_33__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 
 """Barras de baixo do estilo Finder (opcionais, desligadas de fábrica como no macOS):
 
@@ -8120,7 +8144,8 @@ mkdir -p "vitrine/finder"
 cat > 'vitrine/finder/toolbar.py' <<'__VITRINE_ARQUIVO_34__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 
 """Barra de ferramentas do estilo Finder, montada dentro do AdwHeaderBar do Nautilus:
 
@@ -8444,7 +8469,8 @@ cat > 'vitrine/schemas/io.github.bispov19.NautilusVitrine.gschema.xml' <<'__VITR
 <!--
   Vitrine para Nautilus
   Copyright (c) 2026 Vinícius de Souza Bispo
-  Licensed under the MIT License - see LICENSE file
+  Licensed under the MIT License with Attribution Requirement - see LICENSE file
+  SPDX-License-Identifier: LicenseRef-MIT-Attribution
 -->
 <!--
   Preferências da Vitrine para Nautilus.
@@ -8603,7 +8629,8 @@ mkdir -p "tools"
 cat > 'tools/smoke_test.py' <<'__VITRINE_ARQUIVO_36__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 
 """Teste rápido FORA do Nautilus: abre as colunas e o painel de preview numa janela
 própria e salva uma captura em PNG; monta a página "Sobre" nos temas claro e escuro
@@ -8745,7 +8772,8 @@ mkdir -p "tools"
 cat > 'tools/test_history.py' <<'__VITRINE_ARQUIVO_37__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 
 """Testes do histórico de Voltar/Avançar com o Meu computador (sem GTK, sem Nautilus).
 
@@ -8954,7 +8982,8 @@ mkdir -p "tools"
 cat > 'tools/test_config.py' <<'__VITRINE_ARQUIVO_38__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 
 """Testes das preferências em GSettings (sem tocar nas suas preferências reais).
 
@@ -9054,7 +9083,8 @@ mkdir -p "tools"
 cat > 'tools/test_tags.py' <<'__VITRINE_ARQUIVO_39__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 
 """Testes das etiquetas (user.xdg.tags) em arquivos temporários.
 
@@ -9164,7 +9194,8 @@ mkdir -p "tools"
 cat > 'tools/test_gallery.py' <<'__VITRINE_ARQUIVO_40__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 
 """Testes dos grupos da Galeria (sem Nautilus).
 
@@ -9215,7 +9246,8 @@ mkdir -p "tools"
 cat > 'tools/test_layout.py' <<'__VITRINE_ARQUIVO_41__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 
 """Testes do orçamento de largura do modo Colunas (sem GTK).
 
@@ -9292,7 +9324,8 @@ mkdir -p "tools"
 cat > 'tools/build_bootstrap.py' <<'__VITRINE_ARQUIVO_42__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 
 """Gera `criar-vitrine.sh`: um único script bash que recria o projeto inteiro
 (todos os arquivos) numa pasta e, se você quiser, já instala no Nautilus.
@@ -9342,7 +9375,8 @@ HEADER = r'''#!/usr/bin/env bash
 #
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 set -euo pipefail
 
 TARGET="$HOME/nautilus-vitrine"
@@ -9429,7 +9463,8 @@ cat > 'install.sh' <<'__VITRINE_ARQUIVO_43__'
 #
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -9494,7 +9529,8 @@ cat > 'uninstall.sh' <<'__VITRINE_ARQUIVO_44__'
 #!/usr/bin/env bash
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 #
 # Remove a Vitrine. Suas regras por pasta ficam em ~/.config/nautilus-vitrine
 # (use --purge para apagá-las também).
@@ -9608,7 +9644,7 @@ cat > 'README.md' <<'__VITRINE_ARQUIVO_48__'
 ![Nautilus 51](https://img.shields.io/badge/Nautilus-51-4a86cf)
 ![Fedora 45](https://img.shields.io/badge/Fedora-45-51a2da)
 ![Python](https://img.shields.io/badge/Python-3-3776ab)
-![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
+[![Licença MIT com atribuição obrigatória](https://img.shields.io/badge/licen%C3%A7a-MIT%20com%20atribui%C3%A7%C3%A3o-green)](LICENSE)
 
 <!-- Capturas de tela: salve as imagens em docs/ e descomente as linhas abaixo.
 ![Modo Colunas com pré-visualização](docs/colunas.png)
@@ -10025,21 +10061,38 @@ Sugestões e *pull requests* são bem-vindos.
 
 ## Créditos / Credits
 
-**Autor / Author:** Vinícius de Souza Bispo — [github.com/bispov19](https://github.com/bispov19)  
-Projeto original / Original project: [github.com/bispov19/nautilus-vitrine](https://github.com/bispov19/nautilus-vitrine)
+A **Vitrine para Nautilus** foi criada e é mantida por **Vinícius de Souza Bispo** — [github.com/bispov19](https://github.com/bispov19).
+Repositório original: [github.com/bispov19/nautilus-vitrine](https://github.com/bispov19/nautilus-vitrine).
 
-> **Aviso:** qualquer cópia, *fork* ou versão modificada deste projeto deve manter o aviso de copyright (`Copyright (c) 2026 Vinícius de Souza Bispo`) e o texto da [licença MIT](LICENSE), citando o autor original.
->
-> **Notice:** any copy, fork or modified version of this project must keep the copyright notice (`Copyright (c) 2026 Vinícius de Souza Bispo`) and the [MIT License](LICENSE) text, crediting the original author.
+**Atribuição obrigatória:** é uma condição da [licença](LICENSE), não um pedido. Quem distribuir uma cópia, um *fork*, uma versão modificada ou outro projeto com partes substanciais da Vitrine para Nautilus deve:
+
+1. manter o aviso `Copyright (c) 2026 Vinícius de Souza Bispo`, os cabeçalhos dos arquivos e o texto da licença;
+2. mostrar no README (e na tela "Sobre" ou de créditos, se houver):
+   > Based on Vitrine para Nautilus by Vinícius de Souza Bispo — https://github.com/bispov19/nautilus-vitrine
+3. avisar que foi modificada, se for o caso, e não se apresentar como a Vitrine para Nautilus original.
+
+Sem cumprir essas condições, não há permissão de uso do código.
+
+**Vitrine para Nautilus** was created and is maintained by **Vinícius de Souza Bispo** — [github.com/bispov19](https://github.com/bispov19).
+Original repository: [github.com/bispov19/nautilus-vitrine](https://github.com/bispov19/nautilus-vitrine).
+
+**Attribution required:** this is a condition of the [license](LICENSE), not a request. Anyone distributing a copy, a fork, a modified version or another project containing substantial portions of Vitrine para Nautilus must:
+
+1. keep the `Copyright (c) 2026 Vinícius de Souza Bispo` notice, the file headers and the license text;
+2. show in the README (and on the "About" or credits screen, if any):
+   > Based on Vitrine para Nautilus by Vinícius de Souza Bispo — https://github.com/bispov19/nautilus-vitrine
+3. state that it was modified, if so, and not be presented as the original Vitrine para Nautilus.
+
+Without meeting these conditions, there is no permission to use the code.
 
 A técnica de injeção na janela foi inspirada no projeto **[My Computer for Nautilus](https://github.com/yannmasoch/nautilus-my-computer)**, de Yann Masoch (licença MIT; veja [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)).
 
-## Licença
+## Licença / License
 
-[MIT](LICENSE) © 2026 Vinícius de Souza Bispo
+[MIT com atribuição obrigatória / MIT with Attribution Requirement](LICENSE) — Copyright (c) 2026 Vinícius de Souza Bispo
 __VITRINE_ARQUIVO_48__
 cat > 'LICENSE' <<'__VITRINE_ARQUIVO_49__'
-MIT License
+MIT License with Attribution Requirement
 
 Copyright (c) 2026 Vinícius de Souza Bispo
 
@@ -10050,8 +10103,30 @@ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 copies of the Software, and to permit persons to whom the Software is
 furnished to do so, subject to the following conditions:
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. The above copyright notice and this permission notice shall be included in
+   all copies or substantial portions of the Software, including the copyright
+   headers of the source files.
+
+2. Attribution. Any copy, fork, modified version or other work that contains
+   the Software or a substantial portion of it, when distributed or made
+   available to others, in source or compiled form, must keep the following
+   credit, readable by its recipients:
+
+       Based on Vitrine para Nautilus by Vinícius de Souza Bispo
+       https://github.com/bispov19/nautilus-vitrine
+
+   The credit must appear in the README or equivalent documentation of the
+   work and, if the work has an "About" or credits screen, on that screen too.
+   An unmodified copy that already shows the original author and repository
+   satisfies this condition.
+
+3. Modified versions must state that they were modified, and must not be
+   presented as the original Vitrine para Nautilus or remove or replace the original
+   author's credit. This does not prevent others from adding their own credit
+   for their own changes.
+
+These permissions are conditional: they do not extend to anyone who does not
+comply with the conditions above.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
@@ -10102,7 +10177,8 @@ __VITRINE_ARQUIVO_51__
 cat > 'Makefile' <<'__VITRINE_ARQUIVO_52__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 
 # Empacotamento local.  Requer: sudo dnf install make rpm-build python3-devel
 #
@@ -10142,7 +10218,8 @@ mkdir -p "packaging"
 cat > 'packaging/nautilus-vitrine.spec' <<'__VITRINE_ARQUIVO_53__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 
 %global extdir %{_datadir}/nautilus-python/extensions
 
@@ -10151,7 +10228,7 @@ Version:        0.4.1
 Release:        1%{?dist}
 Summary:        Finder-style look, column and gallery views, tags and preview pane for GNOME Files
 
-License:        MIT
+License:        LicenseRef-MIT-Attribution
 URL:            https://github.com/bispov19/nautilus-vitrine
 Source0:        %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 
@@ -10233,7 +10310,8 @@ mkdir -p ".copr"
 cat > '.copr/Makefile' <<'__VITRINE_ARQUIVO_54__'
 # Vitrine para Nautilus
 # Copyright (c) 2026 Vinícius de Souza Bispo
-# Licensed under the MIT License - see LICENSE file
+# Licensed under the MIT License with Attribution Requirement - see LICENSE file
+# SPDX-License-Identifier: LicenseRef-MIT-Attribution
 
 # Usado pelo COPR (método "make srpm"): gera o SRPM direto do repositório git.
 # O COPR chama:  make -f .copr/Makefile srpm outdir=<pasta> spec=<arquivo .spec>

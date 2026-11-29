@@ -9,7 +9,7 @@
 ![Nautilus 51](https://img.shields.io/badge/Nautilus-51-4a86cf)
 ![Fedora 45](https://img.shields.io/badge/Fedora-45-51a2da)
 ![Python](https://img.shields.io/badge/Python-3-3776ab)
-![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
+[![Licença MIT com atribuição obrigatória](https://img.shields.io/badge/licen%C3%A7a-MIT%20com%20atribui%C3%A7%C3%A3o-green)](LICENSE)
 
 <!-- Capturas de tela: salve as imagens em docs/ e descomente as linhas abaixo.
 ![Modo Colunas com pré-visualização](docs/colunas.png)
@@ -426,15 +426,32 @@ Sugestões e *pull requests* são bem-vindos.
 
 ## Créditos / Credits
 
-**Autor / Author:** Vinícius de Souza Bispo — [github.com/bispov19](https://github.com/bispov19)  
-Projeto original / Original project: [github.com/bispov19/nautilus-vitrine](https://github.com/bispov19/nautilus-vitrine)
+A **Vitrine para Nautilus** foi criada e é mantida por **Vinícius de Souza Bispo** — [github.com/bispov19](https://github.com/bispov19).
+Repositório original: [github.com/bispov19/nautilus-vitrine](https://github.com/bispov19/nautilus-vitrine).
 
-> **Aviso:** qualquer cópia, *fork* ou versão modificada deste projeto deve manter o aviso de copyright (`Copyright (c) 2026 Vinícius de Souza Bispo`) e o texto da [licença MIT](LICENSE), citando o autor original.
->
-> **Notice:** any copy, fork or modified version of this project must keep the copyright notice (`Copyright (c) 2026 Vinícius de Souza Bispo`) and the [MIT License](LICENSE) text, crediting the original author.
+**Atribuição obrigatória:** é uma condição da [licença](LICENSE), não um pedido. Quem distribuir uma cópia, um *fork*, uma versão modificada ou outro projeto com partes substanciais da Vitrine para Nautilus deve:
+
+1. manter o aviso `Copyright (c) 2026 Vinícius de Souza Bispo`, os cabeçalhos dos arquivos e o texto da licença;
+2. mostrar no README (e na tela "Sobre" ou de créditos, se houver):
+   > Based on Vitrine para Nautilus by Vinícius de Souza Bispo — https://github.com/bispov19/nautilus-vitrine
+3. avisar que foi modificada, se for o caso, e não se apresentar como a Vitrine para Nautilus original.
+
+Sem cumprir essas condições, não há permissão de uso do código.
+
+**Vitrine para Nautilus** was created and is maintained by **Vinícius de Souza Bispo** — [github.com/bispov19](https://github.com/bispov19).
+Original repository: [github.com/bispov19/nautilus-vitrine](https://github.com/bispov19/nautilus-vitrine).
+
+**Attribution required:** this is a condition of the [license](LICENSE), not a request. Anyone distributing a copy, a fork, a modified version or another project containing substantial portions of Vitrine para Nautilus must:
+
+1. keep the `Copyright (c) 2026 Vinícius de Souza Bispo` notice, the file headers and the license text;
+2. show in the README (and on the "About" or credits screen, if any):
+   > Based on Vitrine para Nautilus by Vinícius de Souza Bispo — https://github.com/bispov19/nautilus-vitrine
+3. state that it was modified, if so, and not be presented as the original Vitrine para Nautilus.
+
+Without meeting these conditions, there is no permission to use the code.
 
 A técnica de injeção na janela foi inspirada no projeto **[My Computer for Nautilus](https://github.com/yannmasoch/nautilus-my-computer)**, de Yann Masoch (licença MIT; veja [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)).
 
-## Licença
+## Licença / License
 
-[MIT](LICENSE) © 2026 Vinícius de Souza Bispo
+[MIT com atribuição obrigatória / MIT with Attribution Requirement](LICENSE) — Copyright (c) 2026 Vinícius de Souza Bispo
