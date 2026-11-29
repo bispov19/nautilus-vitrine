@@ -797,6 +797,7 @@ class ComputerPage(Gtk.ScrolledWindow):
         if page_name == "about":
             dialog.set_visible_page(about_page)
         dialog.present(self.ctl.win)
+        _tabs_at_bottom(dialog)  # as peças internas só existem depois do present()
         self._settings_dialog = dialog
 
     def _launch(self, program: str) -> None:
@@ -862,3 +863,27 @@ class ComputerPage(Gtk.ScrolledWindow):
 def _open_manager(ctl) -> None:
     from .tagui import open_manager
     open_manager(ctl)
+
+
+def _tabs_at_bottom(dialog: Adw.PreferencesDialog) -> None:
+    """Abas (Meu computador / Sobre) embaixo. O AdwPreferencesDialog já tem a barra de
+    baixo, mas só a mostra quando estreito: mostramos sempre e deixamos o título em cima.
+    Se a estrutura interna mudar, as abas ficam onde o libadwaita as põe."""
+    bar = util.find_first(dialog, lambda w: isinstance(w, Adw.ViewSwitcherBar))
+    top = util.find_first(dialog, lambda w: isinstance(w, Adw.ViewSwitcher) and util.ancestor(
+        w, lambda a: isinstance(a, Adw.ViewSwitcherBar)) is None)
+    stack = top.get_parent() if top is not None else None
+    title = top.get_next_sibling() if top is not None else None
+    if bar is None or not isinstance(stack, Gtk.Stack) or title is None:
+        log("configurações: estrutura do diálogo inesperada; abas em cima")
+        return
+
+    def keep(*_a):
+        if stack.get_visible_child() is not title:
+            stack.set_visible_child(title)
+        if not bar.get_reveal():
+            bar.set_reveal(True)
+
+    keep()
+    stack.connect("notify::visible-child", keep)
+    bar.connect("notify::reveal", keep)
